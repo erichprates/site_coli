@@ -21,7 +21,7 @@ export function ObrasCarousel({ items }: { items: Obra[] }) {
   };
   return (
     <div>
-      <ul ref={track} data-lenis-prevent-touch tabIndex={0} aria-label="Obras entregues em destaque" className="no-scrollbar -mx-[var(--spacing-gutter)] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--spacing-gutter)] pb-2 [scroll-padding-inline:var(--spacing-gutter)]">
+      <ul ref={track} data-lenis-prevent-touch tabIndex={0} aria-label="Obras entregues em destaque" className="no-scrollbar overflow-y-hidden overscroll-x-contain [touch-action:pan-x_pan-y] -mx-[var(--spacing-gutter)] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--spacing-gutter)] pb-2 [scroll-padding-inline:var(--spacing-gutter)]">
         {items.map((o, i) => (
           <li key={o.slug} className="w-[72vw] shrink-0 snap-start sm:w-[42vw] lg:w-[27vw] xl:w-[22vw]">
             <FadeUp delay={Math.min(i, 4) * 0.07}>

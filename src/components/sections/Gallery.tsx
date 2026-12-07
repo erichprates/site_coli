@@ -16,7 +16,7 @@ export function Gallery({ images, label }: { images: MediaImage[]; label: string
   };
   return (
     <div>
-      <ul ref={track} tabIndex={0} aria-label={label} className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--spacing-gutter)] [scroll-padding-inline:var(--spacing-gutter)]">
+      <ul ref={track} tabIndex={0} aria-label={label} className="no-scrollbar overflow-y-hidden overscroll-x-contain [touch-action:pan-x_pan-y] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--spacing-gutter)] [scroll-padding-inline:var(--spacing-gutter)]">
         {images.map((image, i) => (
           <li key={image.key + i} className="relative aspect-[4/5] w-[84vw] shrink-0 snap-start overflow-hidden rounded-card bg-pedra-escura sm:aspect-[3/2] sm:w-[76vw] lg:w-[62vw]">
             <figure className="absolute inset-0">
