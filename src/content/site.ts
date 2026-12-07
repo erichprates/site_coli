@@ -17,7 +17,7 @@ export const site = {
     display: "(12) 98145-1094",
     confirm: "[A CONFIRMAR: número de WhatsApp]",
   },
-  creci: "[A CONFIRMAR: CRECI]",
+  creci: "CRECI 20.651",
   social: [
     { label: "Instagram", handle: "@coliempreendimentos", href: "https://www.instagram.com/coliempreendimentos" },
     { label: "Facebook", handle: "/construtoracoli", href: "https://www.facebook.com/construtoracoli" },
