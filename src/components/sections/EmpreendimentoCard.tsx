@@ -15,7 +15,7 @@ export function EmpreendimentoCard({ item, layout = "tall", index = 0 }: { item:
   const wide = layout === "wide";
   return (
     <article className="group relative">
-      <Link href={`/empreendimentos/${item.slug}`} className="block" aria-label={`${item.name}, ${item.city}. ${item.momento}. Ver empreendimento`}>
+      <Link href={`/empreendimentos/${item.slug}`} className="block">
         <RevealImage className={`rounded-card bg-pedra-escura ${wide ? "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/10]" : "aspect-[4/5]"}`} delay={index * 0.08}>
           <Picture
             image={item.cover}

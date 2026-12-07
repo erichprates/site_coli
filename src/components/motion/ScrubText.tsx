@@ -24,7 +24,7 @@ export function ScrubText({ text, className, as = "p" }: { text: string; classNa
 }
 
 function Word({ children, progress, range, disabled }: { children: string; progress: MotionValue<number>; range: [number, number]; disabled: boolean }) {
-  const opacity = useTransform(progress, range, [0.28, 1]);
+  const opacity = useTransform(progress, range, [0.68, 1]);
   return (
     <motion.span aria-hidden style={{ opacity: disabled ? 1 : opacity }}>
       {children}{" "}
