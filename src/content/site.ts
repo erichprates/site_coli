@@ -18,6 +18,37 @@ export const site = {
     confirm: "[A CONFIRMAR: número de WhatsApp]",
   },
   creci: "CRECI 20.651",
+  /** Enderecos mostrados na pagina de contato. */
+  offices: [
+    {
+      city: "Taubaté",
+      uf: "SP",
+      role: "Sede administrativa",
+      place: "Ed. Square Office & Mall, sala 818",
+      street: "Av. Charles Schnneider, 1236",
+      district: "Parque Senhor do Bonfim",
+      cep: "12040-000",
+    },
+    {
+      city: "Taubaté",
+      uf: "SP",
+      role: "Sede comercial",
+      place: "Ed. The One Office Tower, sala 130, 13º andar",
+      street: "Av. Itália, 926",
+      district: "Jardim das Nações",
+      cep: "12030-212",
+    },
+    {
+      city: "Ubatuba",
+      uf: "SP",
+      role: "Estande de vendas",
+      place: "",
+      street: "Av. Atlântica, 2244",
+      district: "Praia Grande",
+      cep: "",
+      email: "imobiliaria.ubatuba@coliimoveis.com.br",
+    },
+  ] as { city: string; uf: string; role: string; place: string; street: string; district: string; cep: string; email?: string }[],
   social: [
     { label: "Instagram", handle: "@coliempreendimentos", href: "https://www.instagram.com/coliempreendimentos" },
     { label: "Facebook", handle: "/construtoracoli", href: "https://www.facebook.com/construtoracoli" },

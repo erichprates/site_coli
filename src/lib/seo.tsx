@@ -27,6 +27,15 @@ export const organizationLd = {
   foundingDate: "1984",
   areaServed: ["Ubatuba, SP", "Taubaté, SP", "Vale do Paraíba", "Litoral Norte de São Paulo"],
   sameAs: site.social.map((s) => s.href),
+  address: site.offices.map((o) => ({
+    "@type": "PostalAddress",
+    name: o.role,
+    streetAddress: [o.street, o.place, o.district].filter(Boolean).join(", "),
+    addressLocality: o.city,
+    addressRegion: o.uf,
+    ...(o.cep ? { postalCode: o.cep } : {}),
+    addressCountry: "BR",
+  })),
 };
 
 export const websiteLd = {

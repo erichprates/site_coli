@@ -32,10 +32,45 @@ export default function Contato() {
             </Button>
           </div>
           <dl className="mt-12 border-t border-line">
+            {site.offices.map((o) => {
+              const full = [o.street, o.district, `${o.city}, ${o.uf}`].join(", ");
+              return (
+                <div key={o.role} className="border-b border-line py-5">
+                  <dt className="label text-mute">
+                    {o.city} · {o.role}
+                  </dt>
+                  <dd className="mt-2 text-body-lg">
+                    <address className="not-italic">
+                      {o.place && <span className="block">{o.place}</span>}
+                      <span className="block">
+                        {o.street}, {o.district}
+                      </span>
+                      <span className="block text-mute">
+                        {o.city}, {o.uf}
+                        {o.cep && ` · CEP ${o.cep}`}
+                      </span>
+                    </address>
+                    {o.email && (
+                      <a href={`mailto:${o.email}`} className="mt-1 block break-all text-azul underline-offset-4 hover:underline">
+                        {o.email}
+                      </a>
+                    )}
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(full)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-block text-small text-azul underline underline-offset-4"
+                    >
+                      Ver no mapa
+                    </a>
+                  </dd>
+                </div>
+              );
+            })}
             <div className="border-b border-line py-5">
-              <dt className="label text-mute">Endereço e horário</dt>
+              <dt className="label text-mute">Horário e telefone</dt>
               <dd className="mt-2 text-body-lg">
-                <Confirm text="[A CONFIRMAR: endereço dos escritórios e plantões, telefone fixo, e-mail e horário de atendimento]" />
+                <Confirm text="[A CONFIRMAR: telefone fixo e horário de atendimento]" />
               </dd>
             </div>
             <div className="border-b border-line py-5">
