@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Picture } from "@/components/ui/Picture";
 import { decadaDe, regioes, type Obra, type Regiao } from "@/content/obras";
@@ -40,12 +41,16 @@ export function Acervo({ items }: { items: Obra[] }) {
               {list
                 .filter((o) => decadaDe(o.year) === d)
                 .map((o) => (
-                  <li key={o.slug} id={o.slug} className="grid scroll-mt-28 grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-x-5 border-b border-line py-4 last:border-b-0 md:grid-cols-[6rem_minmax(0,1.6fr)_minmax(0,1fr)_auto] md:gap-x-8">
+                  <li key={o.slug} id={o.slug} className="relative grid scroll-mt-28 grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-x-5 border-b border-line py-4 last:border-b-0 md:grid-cols-[6rem_minmax(0,1.6fr)_minmax(0,1fr)_auto] md:gap-x-8">
                     <div className="relative aspect-square overflow-hidden rounded-xl bg-pedra-escura">
-                      {o.image ? <Picture image={o.image} fill sizes="96px" /> : <span aria-hidden className="absolute inset-0 grid place-items-center text-small text-mute">Coli</span>}
+                      {o.image ? <Picture image={{ ...o.image, alt: "" }} fill sizes="96px" /> : <span aria-hidden className="absolute inset-0 grid place-items-center text-small text-mute">Coli</span>}
                     </div>
                     <div>
-                      <p className="display text-[1.375rem] text-azul md:text-[1.5rem]">{o.name}</p>
+                      <p className="display text-[1.375rem] text-azul md:text-[1.5rem]">
+                        <Link href={`/obras-entregues/${o.slug}`} className="underline-offset-4 after:absolute after:inset-0 hover:underline">
+                          {o.name}
+                        </Link>
+                      </p>
                       <p className="mt-1 text-small text-mute md:hidden">
                         {o.city} · {o.yearLabel ?? o.year} · {o.units} unidades
                       </p>

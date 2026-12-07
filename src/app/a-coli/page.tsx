@@ -14,16 +14,18 @@ import { Picture } from "@/components/ui/Picture";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { coli } from "@/content/coli";
 import { home } from "@/content/home";
+import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "A Coli",
+export const metadata: Metadata = pageMeta({
+  title: "A Coli: história, padrão construtivo e valores",
   description: "Mais de 40 anos construindo no Vale do Paraíba e no Litoral Norte de São Paulo. Conheça a trajetória, o padrão construtivo e os valores da Coli.",
-  alternates: { canonical: "/a-coli" },
-};
+  path: "/a-coli",
+});
 
 export default function AColi() {
   return (
     <main>
+      <JsonLd data={breadcrumbLd([["Início", "/"], ["A Coli", "/a-coli"]])} />
       <PageIntro {...coli.intro} />
 
       <section className="relative h-[70svh] overflow-hidden md:h-[88svh]">

@@ -3,16 +3,18 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { EmpreendimentoCard } from "@/components/sections/EmpreendimentoCard";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { empreendimentos } from "@/content/empreendimentos";
+import { JsonLd, breadcrumbLd, itemListLd, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Empreendimentos à venda em Ubatuba e Taubaté",
+export const metadata: Metadata = pageMeta({
+  title: "Apartamentos à venda em Ubatuba e Taubaté",
   description: "Diamond Residencial e Âmbar, na Praia das Toninhas, em Ubatuba. Rembrandt, pronto para morar, em Taubaté. Conheça os empreendimentos da Coli.",
-  alternates: { canonical: "/empreendimentos" },
-};
+  path: "/empreendimentos",
+});
 
 export default function Empreendimentos() {
   return (
     <main>
+      <JsonLd data={[breadcrumbLd([["Início", "/"], ["Empreendimentos", "/empreendimentos"]]), itemListLd("Empreendimentos à venda", empreendimentos.map((e) => [e.name, `/empreendimentos/${e.slug}`]))]} />
       <PageIntro label="Empreendimentos" lines={["Três endereços.", "Um mesmo padrão."]} lead="Dois no Litoral Norte, um no Vale do Paraíba. Cada um em um momento: obra retomada, em obras e pronto para morar." />
       <section className="container-page grid gap-y-16 pb-[var(--spacing-section)] lg:gap-y-24">
         {empreendimentos.map((e) => (

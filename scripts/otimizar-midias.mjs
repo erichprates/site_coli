@@ -127,6 +127,14 @@ const jobs = {
   "obras/van-gogh": { src: path.join(RAW, XPORT, "p004_1.png"), crop: PF, widths: W_SMALL, upscale: 2 },
   "obras/pablo-picasso": { src: path.join(RAW, XPORT, "p007_2.png"), crop: PF, widths: W_SMALL, upscale: 2 },
   "obras/des-arts": { src: path.join(RAW, XPORT, "p009_2.png"), crop: PF, widths: W_SMALL, upscale: 2 },
+  "obras/renaissance-living": { src: path.join(RAW, XPORT, "p005_1.png"), crop: PF, widths: W_SMALL, upscale: 1.6 },
+  "obras/renaissance-varanda": { src: path.join(RAW, XPORT, "p005_3.png"), crop: PF, widths: W_SMALL, upscale: 1.6 },
+  "obras/renaissance-parque": { src: path.join(RAW, XPORT, "p006_1.png"), crop: { t: 0.02, l: 0.01, r: 0.01, b: 0.02 }, widths: W_SMALL, upscale: 1.6 },
+  "obras/agata-spa": { src: path.join(RAW, XPORT, "p015_1.png"), crop: { t: 0.1, l: 0.03, r: 0.02, b: 0.02 }, widths: W_SMALL, upscale: 2 },
+  "obras/agata-living": { src: path.join(RAW, XPORT, "p015_4.png"), crop: { t: 0.1, l: 0.03, r: 0.02, b: 0.02 }, widths: W_SMALL, upscale: 2 },
+  "obras/agata-churrasqueira": { src: path.join(RAW, XPORT, "p015_5.png"), crop: { t: 0.1, l: 0.03, r: 0.02, b: 0.02 }, widths: W_SMALL, upscale: 2 },
+  "obras/parati": { src: find(BOOK("Portfólio"), "portfolio_coli_2023_p010"), crop: { l: 0.557, r: 0.242, t: 0.153, b: 0.69 }, widths: [320, 560], upscale: 1.7 },
+  "obras/angra": { src: find(BOOK("Portfólio"), "portfolio_coli_2023_p010"), crop: { l: 0.557, r: 0.25, t: 0.572, b: 0.284 }, widths: [320, 560], upscale: 1.7 },
   "obras/costa-esmeralda": { src: path.join(RAW, XPORT, "p018_2.png"), crop: PF, widths: W_SMALL, upscale: 2 },
 
   // ---------- Obras entregues: acervo (miniaturas) ----------

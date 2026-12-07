@@ -17,6 +17,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { empreendimentos, getEmpreendimento } from "@/content/empreendimentos";
 import { interesses } from "@/lib/lead";
 import { largest } from "@/lib/media";
+import { JsonLd, breadcrumbLd, empreendimentoLd, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,12 +27,7 @@ export const generateStaticParams = () => empreendimentos.map((e) => ({ slug: e.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const e = getEmpreendimento((await params).slug);
   if (!e) return {};
-  return {
-    title: e.seo.title,
-    description: e.seo.description,
-    alternates: { canonical: `/empreendimentos/${e.slug}` },
-    openGraph: { title: e.seo.title, description: e.seo.description, images: [largest(e.cover)] },
-  };
+  return pageMeta({ ...e.seo, path: `/empreendimentos/${e.slug}`, image: largest(e.cover) });
 }
 
 export default async function EmpreendimentoPage({ params }: Props) {
@@ -44,6 +40,7 @@ export default async function EmpreendimentoPage({ params }: Props) {
 
   return (
     <main>
+      <JsonLd data={[empreendimentoLd(e), breadcrumbLd([["Início", "/"], ["Empreendimentos", "/empreendimentos"], [e.name, path]])]} />
       {/* Abertura em tela cheia */}
       <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-noite text-branco">
         <Picture image={e.hero} fill eager sizes="(min-width: 1024px) 100vw, 220vw" className="-z-10" />

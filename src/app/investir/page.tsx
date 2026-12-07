@@ -7,12 +7,14 @@ import { Icon } from "@/components/ui/Icon";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { empreendimentos } from "@/content/empreendimentos";
 import { investir } from "@/content/paginas";
+import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { ...investir.seo, alternates: { canonical: "/investir" } };
+export const metadata: Metadata = pageMeta({ ...investir.seo, path: "/investir" });
 
 export default function Investir() {
   return (
     <main>
+      <JsonLd data={breadcrumbLd([["Início", "/"], ["Investir", "/investir"]])} />
       <PageIntro {...investir.intro} />
 
       <section className="container-page pb-[var(--spacing-section)] pt-10">

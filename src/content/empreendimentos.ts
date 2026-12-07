@@ -166,7 +166,7 @@ export const empreendimentos: Empreendimento[] = [
     legal:
       "Perspectivas artísticas. Móveis, utensílios e equipamentos não fazem parte do memorial descritivo. O detalhamento de serviços, equipamentos e acabamentos consta no memorial descritivo. Metragens e imagens sujeitas a alterações.",
     seo: {
-      title: "Diamond Residencial, Praia das Toninhas, Ubatuba",
+      title: "Diamond Residencial: apartamentos nas Toninhas, Ubatuba",
       description: "Apartamentos e coberturas de 78 a 190 m² com 2 ou 3 suítes na Praia das Toninhas, em Ubatuba. Obra retomada. Conheça as plantas.",
     },
   },
@@ -234,8 +234,8 @@ export const empreendimentos: Empreendimento[] = [
     },
     location: {
       lines: ["Nas Toninhas,", "perto do mar."],
-      address: "Praia das Toninhas, Ubatuba, SP [A CONFIRMAR: endereço completo]",
-      mapQuery: "Praia das Toninhas, Ubatuba, SP",
+      address: "Rua B, nº 114, Bairro das Toninhas, Ubatuba, SP",
+      mapQuery: "Rua B, 114, Toninhas, Ubatuba, SP",
       text: "O Âmbar está no mesmo bairro do Diamond, do Ágata, do Rubi e do Safira. É uma região que a Coli conhece rua por rua.",
       points: [
         { label: "Praia das Toninhas", value: "[A CONFIRMAR: distância]" },
@@ -251,7 +251,7 @@ export const empreendimentos: Empreendimento[] = [
       photos: [],
     },
     specs: [
-      { label: "Endereço", value: "Praia das Toninhas, Ubatuba, SP [A CONFIRMAR: endereço completo]" },
+      { label: "Endereço", value: "Rua B, nº 114, Bairro das Toninhas, Ubatuba, SP" },
       { label: "Realização", value: "Coli Empreendimentos" },
       { label: "Registro de incorporação", value: "R3 da matrícula 56.028, Cartório de Registro de Imóveis de Ubatuba" },
       { label: "Projeto aprovado", value: "SAU 6834/21, Prefeitura de Ubatuba. Alvará de construção 028/22" },
@@ -259,13 +259,14 @@ export const empreendimentos: Empreendimento[] = [
       { label: "Área construída", value: "4.813,11 m²" },
       { label: "Apartamentos", value: "54" },
       { label: "Vagas", value: "66 no total" },
-      { label: "Pavimentos", value: "[A CONFIRMAR: número de pavimentos]" },
+      { label: "Torres", value: "1" },
+      { label: "Pavimentos", value: "5 (4 com 12 apartamentos; o 5º com 6 apartamentos e a área de lazer)" },
       { label: "Projeto de arquitetura", value: "André Peres" },
     ],
     legal:
       "Perspectivas artísticas. Móveis, utensílios e equipamentos de decoração dos apartamentos e das áreas comuns não fazem parte do memorial descritivo. Metragens e imagens sujeitas a alterações.",
     seo: {
-      title: "Âmbar, Praia das Toninhas, Ubatuba",
+      title: "Âmbar: apartamentos na Praia das Toninhas, Ubatuba",
       description: "Apartamentos de 67 a 79 m² com 2 suítes ou 3 dormitórios na Praia das Toninhas, em Ubatuba. Em obras. Conheça as plantas.",
     },
   },
@@ -273,7 +274,7 @@ export const empreendimentos: Empreendimento[] = [
     slug: "rembrandt",
     name: "Rembrandt",
     city: "Taubaté",
-    district: "[A CONFIRMAR: bairro]",
+    district: "Bosque Flamboyant",
     region: "Vale do Paraíba",
     momento: "Pronto para morar",
     summary: "Apartamentos de 70 a 81 m² com 2 ou 3 dormitórios e varanda gourmet, em Taubaté.",
@@ -330,7 +331,7 @@ export const empreendimentos: Empreendimento[] = [
     },
     location: {
       lines: ["Taubaté,", "Vale do Paraíba."],
-      address: "Rua Professor Joffre Alves Furquim, 161, Taubaté, SP",
+      address: "Rua Professor Joffre Alves Furquim, 161, Bosque Flamboyant, Barranco, Taubaté, SP",
       mapQuery: "Rua Professor Joffre Alves Furquim, 161, Taubaté, SP",
       text: "Taubaté é a cidade onde a Coli mais construiu no Vale: Des Arts, Tarsila do Amaral e as seis torres do Renaissance. O Rembrandt continua essa história.",
       points: [
@@ -349,7 +350,7 @@ export const empreendimentos: Empreendimento[] = [
       ],
     },
     specs: [
-      { label: "Endereço", value: "Rua Professor Joffre Alves Furquim, 161, Taubaté, SP" },
+      { label: "Endereço", value: "Rua Professor Joffre Alves Furquim, 161, Bosque Flamboyant, Barranco, Taubaté, SP" },
       { label: "Realização", value: "Coli Empreendimentos" },
       { label: "Registro de incorporação", value: "Matrícula nº 143.892, Cartório de Registro de Imóveis de Taubaté" },
       { label: "Projeto aprovado", value: "Nº 7296/2017, Prefeitura de Taubaté" },
@@ -364,7 +365,7 @@ export const empreendimentos: Empreendimento[] = [
     legal:
       "Perspectivas artísticas. Móveis, utensílios e equipamentos não fazem parte do memorial descritivo. Metragens e imagens sujeitas a alterações.",
     seo: {
-      title: "Rembrandt, Taubaté. Pronto para morar",
+      title: "Rembrandt: apartamentos prontos para morar em Taubaté",
       description: "Apartamentos de 70 a 81 m² com 2 ou 3 dormitórios e varanda gourmet em Taubaté. Pronto para morar. Agende uma visita.",
     },
   },

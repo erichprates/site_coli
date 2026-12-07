@@ -732,5 +732,69 @@
       320,
       559
     ]
+  },
+  "obras/renaissance-living": {
+    "width": 660,
+    "height": 347,
+    "widths": [
+      320,
+      640
+    ]
+  },
+  "obras/renaissance-varanda": {
+    "width": 614,
+    "height": 346,
+    "widths": [
+      320,
+      640
+    ]
+  },
+  "obras/renaissance-parque": {
+    "width": 645,
+    "height": 247,
+    "widths": [
+      320,
+      640
+    ]
+  },
+  "obras/agata-spa": {
+    "width": 321,
+    "height": 230,
+    "widths": [
+      320,
+      640
+    ]
+  },
+  "obras/agata-living": {
+    "width": 316,
+    "height": 228,
+    "widths": [
+      320,
+      632
+    ]
+  },
+  "obras/agata-churrasqueira": {
+    "width": 328,
+    "height": 228,
+    "widths": [
+      320,
+      640
+    ]
+  },
+  "obras/parati": {
+    "width": 319,
+    "height": 176,
+    "widths": [
+      320,
+      542
+    ]
+  },
+  "obras/angra": {
+    "width": 306,
+    "height": 162,
+    "widths": [
+      320,
+      520
+    ]
   }
 }

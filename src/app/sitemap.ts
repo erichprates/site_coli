@@ -1,10 +1,25 @@
 import type { MetadataRoute } from "next";
 import { empreendimentos } from "@/content/empreendimentos";
+import { obras } from "@/content/obras";
 import { site } from "@/content/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/empreendimentos", ...empreendimentos.map((e) => `/empreendimentos/${e.slug}`), "/obras-entregues", "/a-coli", "/investir", "/corretores", "/cliente", "/terrenos", "/contato", "/privacidade"];
-  return paths.map((p) => ({ url: `${site.url}${p}`, changeFrequency: "monthly", priority: p === "" ? 1 : p.startsWith("/empreendimentos") ? 0.9 : 0.6 }));
+  const lastModified = new Date();
+  const entry = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "monthly") => ({ url: `${site.url}${path}`, lastModified, changeFrequency, priority });
+  return [
+    entry("", 1, "weekly"),
+    entry("/empreendimentos", 0.9, "weekly"),
+    ...empreendimentos.map((e) => entry(`/empreendimentos/${e.slug}`, 0.9, "weekly")),
+    entry("/obras-entregues", 0.8),
+    entry("/a-coli", 0.7),
+    entry("/investir", 0.7),
+    entry("/contato", 0.6),
+    entry("/corretores", 0.5),
+    entry("/cliente", 0.5),
+    entry("/terrenos", 0.5),
+    ...obras.map((o) => entry(`/obras-entregues/${o.slug}`, 0.4, "yearly")),
+    entry("/privacidade", 0.2, "yearly"),
+  ];
 }

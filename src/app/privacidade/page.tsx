@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { Confirm } from "@/components/ui/Confirm";
 import { privacidade } from "@/content/paginas";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { ...privacidade.seo, alternates: { canonical: "/privacidade" } };
+export const metadata: Metadata = pageMeta({ ...privacidade.seo, path: "/privacidade" });
 
 export default function Privacidade() {
   return (

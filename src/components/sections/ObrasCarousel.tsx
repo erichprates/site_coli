@@ -25,7 +25,7 @@ export function ObrasCarousel({ items }: { items: Obra[] }) {
         {items.map((o, i) => (
           <li key={o.slug} className="w-[72vw] shrink-0 snap-start sm:w-[42vw] lg:w-[27vw] xl:w-[22vw]">
             <FadeUp delay={Math.min(i, 4) * 0.07}>
-              <Link href={`/obras-entregues#${o.slug}`} className="group block">
+              <Link href={`/obras-entregues/${o.slug}`} className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-pedra-escura">
                   {o.image && <Picture image={o.image} fill sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 27vw, (min-width: 640px) 42vw, 72vw" imgClassName="transition-transform duration-[1600ms] ease-out-expo group-hover:scale-[1.06]" />}
                 </div>

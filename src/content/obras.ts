@@ -33,12 +33,12 @@ export const obras: Obra[] = [
   { slug: "renaissance", name: "Renaissance", city: "Taubaté", region: "Vale do Paraíba", year: 2020, yearLabel: "2014 a 2020", units: 480, area: 94692.96, vitrine: true, image: img("obras/renaissance", "Piscina e torres do condomínio Renaissance, em Taubaté"), note: "Seis torres e 480 apartamentos. A maior obra da Coli." },
   { slug: "rubi", name: "Rubi", city: "Ubatuba", region: "Litoral Norte", year: 2018, units: 45, area: 3780.53, vitrine: true, image: foto("rubi", "Rubi", "Ubatuba", true), note: "45 apartamentos na Praia das Toninhas." },
   { slug: "safira", name: "Safira", city: "Ubatuba", region: "Litoral Norte", year: 2017, units: 54, area: 4423.11, image: foto("safira", "Safira", "Ubatuba", true) },
-  { slug: "tarsila-do-amaral", name: "Tarsila do Amaral", city: "Taubaté", region: "Vale do Paraíba", year: 2016, units: 136, area: 12864.73, vitrine: true, image: foto("tarsila", "Tarsila do Amaral", "Taubaté"), note: "136 apartamentos perto das universidades de Taubaté." },
+  { slug: "tarsila-do-amaral", name: "Tarsila do Amaral", city: "Taubaté", region: "Vale do Paraíba", year: 2016, units: 136, area: 12864.73, vitrine: true, image: foto("tarsila", "Tarsila do Amaral", "Taubaté"), note: "136 apartamentos em torre de 17 andares, em Taubaté." },
   { slug: "portinari", name: "Portinari", city: "Cruzeiro", region: "Vale do Paraíba", year: 2015, units: 40, area: 7430.85, image: foto("portinari", "Portinari", "Cruzeiro", true) },
   { slug: "pablo-picasso", name: "Pablo Picasso", city: "Guaratinguetá", region: "Vale do Paraíba", year: 2015, units: 40, area: 14794.22, vitrine: true, image: foto("pablo-picasso", "Pablo Picasso", "Guaratinguetá", true), note: "40 apartamentos de 220 m² em Guaratinguetá." },
   { slug: "di-cavalcanti", name: "Di Cavalcanti", city: "Caçapava", region: "Vale do Paraíba", year: 2014, units: 60, area: 16118.38, image: foto("di-cavalcanti", "Di Cavalcanti", "Caçapava", true) },
   { slug: "jequitiba-ebano-marfim", name: "Mata Atlântica Jequitibá, Ébano e Marfim", city: "Ubatuba", region: "Litoral Norte", year: 2014, units: 90, area: 12105.63, image: foto("jequitiba-ebano-marfim", "Mata Atlântica Jequitibá, Ébano e Marfim", "Ubatuba", true) },
-  { slug: "barao-da-mantiqueira", name: "Barão da Mantiqueira", city: "Cruzeiro", region: "Vale do Paraíba", year: 2013, units: 42, area: 10981.9, image: foto("barao-da-mantiqueira", "Barão da Mantiqueira", "Cruzeiro", true) },
+  { slug: "barao-da-mantiqueira", name: "Barão da Mantiqueira", city: "Cruzeiro", region: "Vale do Paraíba", year: 2013, yearLabel: "2013 e 2014", units: 42, area: 10981.9, image: foto("barao-da-mantiqueira", "Barão da Mantiqueira", "Cruzeiro", true) },
   { slug: "des-arts", name: "Des Arts", city: "Taubaté", region: "Vale do Paraíba", year: 2012, units: 120, area: 39228.57, vitrine: true, image: foto("des-arts", "Des Arts", "Taubaté"), note: "Três torres e 120 apartamentos em Taubaté." },
   { slug: "cedro-cerejeira", name: "Mata Atlântica Cedro e Cerejeira", city: "Ubatuba", region: "Litoral Norte", year: 2012, units: 54, area: 7386.93, image: foto("cedro-cerejeira", "Mata Atlântica Cedro e Cerejeira", "Ubatuba", true) },
   { slug: "palmeiras-imperiais", name: "Palmeiras Imperiais", city: "Lorena", region: "Vale do Paraíba", year: 2011, units: 24, area: 10282.46, image: foto("palmeiras-imperiais", "Palmeiras Imperiais", "Lorena") },
@@ -47,8 +47,8 @@ export const obras: Obra[] = [
   { slug: "manaca", name: "Mata Atlântica Manacá", city: "Ubatuba", region: "Litoral Norte", year: 2008, units: 18, area: 3361.8, image: foto("manaca", "Mata Atlântica Manacá", "Ubatuba") },
   { slug: "costa-esmeralda", name: "Costa Esmeralda", city: "Ubatuba", region: "Litoral Norte", year: 2007, units: 63, vitrine: true, image: foto("costa-esmeralda", "Costa Esmeralda", "Ubatuba"), note: "63 apartamentos na Praia Grande, ao pé da serra." },
   { slug: "indianopolis", name: "Indianópolis", city: "Ubatuba", region: "Litoral Norte", year: 2006, units: 32, image: foto("indianopolis", "Indianópolis", "Ubatuba") },
-  { slug: "parati", name: "Parati", city: "Itajubá", region: "Sul de Minas", year: 2006, units: 32, area: 4175.2 },
-  { slug: "angra", name: "Angra", city: "Itajubá", region: "Sul de Minas", year: 2005, units: 7, area: 1298.23 },
+  { slug: "parati", name: "Parati", city: "Itajubá", region: "Sul de Minas", year: 2006, units: 32, area: 4175.2, image: foto("parati", "Parati", "Itajubá") },
+  { slug: "angra", name: "Angra", city: "Itajubá", region: "Sul de Minas", year: 2005, units: 7, area: 1298.23, image: foto("angra", "Angra", "Itajubá") },
   { slug: "imola", name: "Ímola", city: "Ubatuba", region: "Litoral Norte", year: 2002, units: 48, image: foto("imola", "Ímola", "Ubatuba") },
   { slug: "di-monaco", name: "Di Mônaco", city: "Ubatuba", region: "Litoral Norte", year: 2001, units: 24, image: foto("di-monaco", "Di Mônaco", "Ubatuba") },
   { slug: "turmalina", name: "Turmalina", city: "Ubatuba", region: "Litoral Norte", year: 2000, units: 24, image: foto("turmalina", "Turmalina", "Ubatuba") },
@@ -62,6 +62,7 @@ export const obras: Obra[] = [
   { slug: "regina", name: "Regina", city: "Ubatuba", region: "Litoral Norte", year: 1989, units: 16, image: foto("regina", "Regina", "Ubatuba"), note: "A primeira entrega da Coli." },
 ];
 
+export const getObra = (slug: string) => obras.find((o) => o.slug === slug);
 export const vitrine = obras.filter((o) => o.vitrine);
 export const regioes: Regiao[] = ["Litoral Norte", "Vale do Paraíba", "Sul de Minas"];
 export const decadaDe = (year: number) => Math.floor(year / 10) * 10;

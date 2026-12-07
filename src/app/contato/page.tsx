@@ -6,16 +6,18 @@ import { Button } from "@/components/ui/Button";
 import { Confirm } from "@/components/ui/Confirm";
 import { site, whatsappMessages } from "@/content/site";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contato",
-  description: "Fale com a Coli pelo WhatsApp ou pelo formulário. Atendimento para compra, investimento, corretores, clientes e terrenos.",
-  alternates: { canonical: "/contato" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contato e WhatsApp",
+  description: "Fale com a Coli pelo WhatsApp ou pelo formulário. Atendimento para compra, investimento, corretores, clientes e proprietários de terrenos.",
+  path: "/contato",
+});
 
 export default function Contato() {
   return (
     <main>
+      <JsonLd data={breadcrumbLd([["Início", "/"], ["Contato", "/contato"]])} />
       <PageIntro label="Contato" lines={["Vamos", "conversar."]} lead="Conte o que você procura. Um consultor da Coli responde pelo WhatsApp." />
       <section className="container-page grid gap-14 pb-[var(--spacing-section)] lg:grid-cols-[1fr_1.4fr] lg:gap-24">
         <FadeUp>

@@ -16,7 +16,7 @@ export type Pagina = {
 
 export const corretores: Pagina = {
   path: "/corretores",
-  seo: { title: "Corretores e imobiliárias", description: "Venda os empreendimentos da Coli em Ubatuba e Taubaté. Cadastre-se para receber material de vendas e atendimento da Coli Vendas." },
+  seo: { title: "Corretores e imobiliárias parceiras", description: "Venda os empreendimentos da Coli em Ubatuba e Taubaté. Cadastre-se para receber material de vendas e atendimento da Coli Vendas." },
   intro: { label: "Corretores e imobiliárias", lines: ["Venda quem", "entrega."], lead: "A Coli trabalha com corretores e imobiliárias parceiras no litoral e no Vale. Cadastre-se e receba o material de cada empreendimento." },
   blocks: {
     label: "A parceria",
@@ -41,7 +41,7 @@ export const corretores: Pagina = {
 
 export const cliente: Pagina = {
   path: "/cliente",
-  seo: { title: "Cliente Coli", description: "Atendimento para quem já é cliente Coli: acompanhamento da obra, documentos, vistoria, entrega das chaves e assistência técnica." },
+  seo: { title: "Cliente Coli: atendimento e pós-venda", description: "Atendimento para quem já é cliente Coli: acompanhamento da obra, documentos, vistoria, entrega das chaves e assistência técnica." },
   intro: { label: "Cliente Coli", lines: ["A entrega das chaves", "não é o fim."], lead: "Quem compra Coli tem atendimento antes, durante e depois da obra. Fale com a equipe sobre o seu apartamento." },
   blocks: {
     label: "Atendimento",
@@ -61,7 +61,7 @@ export const cliente: Pagina = {
 
 export const terrenos: Pagina = {
   path: "/terrenos",
-  seo: { title: "Terrenos e parcerias", description: "Tem um terreno em Ubatuba, Taubaté ou região? A Coli avalia áreas para novos empreendimentos e parcerias de incorporação." },
+  seo: { title: "Terrenos e parcerias em Ubatuba e Taubaté", description: "Tem um terreno em Ubatuba, Taubaté ou região? A Coli avalia áreas para novos empreendimentos e parcerias de incorporação." },
   intro: { label: "Terrenos e parcerias", lines: ["Seu terreno pode ser", "o próximo endereço."], lead: "A Coli avalia áreas no Litoral Norte e no Vale do Paraíba para novos empreendimentos." },
   blocks: {
     label: "O que buscamos",
@@ -85,7 +85,7 @@ export const terrenos: Pagina = {
 };
 
 export const investir = {
-  seo: { title: "Investir com a Coli", description: "Imóveis em Ubatuba e Taubaté construídos por quem entrega há mais de 40 anos. Converse com um consultor sobre o perfil de investimento que faz sentido para você." },
+  seo: { title: "Investir em imóveis em Ubatuba e Taubaté", description: "Imóveis em Ubatuba e Taubaté construídos por quem entrega há mais de 40 anos. Converse com um consultor sobre o perfil que faz sentido para você." },
   intro: { label: "Investir", lines: ["Patrimônio com", "endereço e histórico."], lead: "Imóvel é decisão para muitos anos. Vale escolher quem já provou que entrega." },
   cidades: [
     {
@@ -110,7 +110,7 @@ export const investir = {
 };
 
 export const privacidade = {
-  seo: { title: "Privacidade e cookies", description: "Como a Coli coleta, usa e protege os dados pessoais enviados pelo site, conforme a LGPD." },
+  seo: { title: "Privacidade e cookies", description: "Como a Coli coleta, usa e protege os dados pessoais enviados pelo site, conforme a Lei Geral de Proteção de Dados (LGPD). Cookies e direitos do titular." },
   aviso: "[A REVISAR PELO JURÍDICO] Texto base. Precisa de revisão jurídica antes da publicação definitiva.",
   sections: [
     { title: "Quem é responsável pelos dados", text: ["A Coli Empreendimentos é a controladora dos dados pessoais coletados neste site. [A CONFIRMAR: razão social, CNPJ e endereço]"] },
