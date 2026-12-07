@@ -1,0 +1,736 @@
+{
+  "diamond/fachada": {
+    "width": 1600,
+    "height": 1073,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "diamond/fachada-dia": {
+    "width": 5000,
+    "height": 3158,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "diamond/living": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "diamond/varanda": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "diamond/piscina": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "diamond/piscina-aquecida": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "diamond/spa": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "diamond/gourmet-cobertura": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "diamond/gourmet-terreo": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "diamond/academia": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "diamond/cinema": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "diamond/brinquedoteca": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "diamond/playground": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "diamond/jogos": {
+    "width": 5000,
+    "height": 2520,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "diamond/obra-1": {
+    "width": 1600,
+    "height": 902,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "diamond/obra-2": {
+    "width": 1600,
+    "height": 902,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "diamond/obra-3": {
+    "width": 1600,
+    "height": 902,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "diamond/planta-78": {
+    "width": 4231,
+    "height": 5000,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-80-45": {
+    "width": 5000,
+    "height": 4231,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-80-63": {
+    "width": 4231,
+    "height": 5000,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-100": {
+    "width": 5000,
+    "height": 3126,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-114": {
+    "width": 5152,
+    "height": 3744,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-120": {
+    "width": 3056,
+    "height": 5000,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-135": {
+    "width": 5000,
+    "height": 5000,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-cob-134": {
+    "width": 5000,
+    "height": 3334,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-cob-140": {
+    "width": 5000,
+    "height": 2620,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-cob-158": {
+    "width": 2392,
+    "height": 5000,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-cob-159": {
+    "width": 1653,
+    "height": 2339,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-cob-163": {
+    "width": 4722,
+    "height": 5000,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "diamond/planta-cob-190": {
+    "width": 5000,
+    "height": 3410,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "ambar/fachada": {
+    "width": 2403,
+    "height": 1495,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "ambar/varanda": {
+    "width": 2200,
+    "height": 1121,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "ambar/living": {
+    "width": 2200,
+    "height": 1290,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "ambar/piscina": {
+    "width": 2481,
+    "height": 873,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "ambar/jogos": {
+    "width": 1435,
+    "height": 550,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "ambar/planta-67": {
+    "width": 1371,
+    "height": 1057,
+    "widths": [
+      800,
+      1300
+    ]
+  },
+  "ambar/planta-68": {
+    "width": 1428,
+    "height": 905,
+    "widths": [
+      800,
+      1300
+    ]
+  },
+  "ambar/planta-73": {
+    "width": 1953,
+    "height": 1467,
+    "widths": [
+      800,
+      1300
+    ]
+  },
+  "ambar/planta-74": {
+    "width": 1331,
+    "height": 922,
+    "widths": [
+      800,
+      1300
+    ]
+  },
+  "ambar/planta-79": {
+    "width": 1234,
+    "height": 1021,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "ambar/implantacao-terreo": {
+    "width": 2298,
+    "height": 814,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "ambar/implantacao-cobertura": {
+    "width": 2194,
+    "height": 782,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "rembrandt/fachada": {
+    "width": 1015,
+    "height": 1724,
+    "widths": [
+      640,
+      1000
+    ]
+  },
+  "rembrandt/fachada-ceu": {
+    "width": 500,
+    "height": 684,
+    "widths": [
+      500,
+      1000
+    ]
+  },
+  "rembrandt/foto-fachada": {
+    "width": 1200,
+    "height": 1152,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "rembrandt/foto-varanda": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "rembrandt/foto-living": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "rembrandt/foto-detalhe": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "rembrandt/piscina": {
+    "width": 1140,
+    "height": 600,
+    "widths": [
+      640,
+      1140
+    ]
+  },
+  "rembrandt/living": {
+    "width": 1050,
+    "height": 580,
+    "widths": [
+      640,
+      1050
+    ]
+  },
+  "rembrandt/festas": {
+    "width": 1140,
+    "height": 600,
+    "widths": [
+      640,
+      1140
+    ]
+  },
+  "rembrandt/playground": {
+    "width": 1140,
+    "height": 600,
+    "widths": [
+      640,
+      1140
+    ]
+  },
+  "rembrandt/planta-70": {
+    "width": 1140,
+    "height": 665,
+    "widths": [
+      800,
+      1140
+    ]
+  },
+  "rembrandt/planta-74": {
+    "width": 1140,
+    "height": 665,
+    "widths": [
+      800,
+      1140
+    ]
+  },
+  "rembrandt/planta-81": {
+    "width": 1149,
+    "height": 665,
+    "widths": [
+      800,
+      1140
+    ]
+  },
+  "obras/agata": {
+    "width": 964,
+    "height": 618,
+    "widths": [
+      640,
+      990
+    ]
+  },
+  "obras/agata-piscina": {
+    "width": 326,
+    "height": 240,
+    "widths": [
+      320,
+      640
+    ]
+  },
+  "obras/renaissance": {
+    "width": 1819,
+    "height": 1242,
+    "widths": [
+      640,
+      1080,
+      1800
+    ]
+  },
+  "obras/renaissance-torre": {
+    "width": 446,
+    "height": 514,
+    "widths": [
+      320,
+      640
+    ]
+  },
+  "obras/rubi": {
+    "width": 1286,
+    "height": 909,
+    "widths": [
+      640,
+      1280
+    ]
+  },
+  "obras/tarsila": {
+    "width": 746,
+    "height": 1248,
+    "widths": [
+      480,
+      740
+    ]
+  },
+  "obras/van-gogh": {
+    "width": 386,
+    "height": 513,
+    "widths": [
+      320,
+      640
+    ]
+  },
+  "obras/pablo-picasso": {
+    "width": 535,
+    "height": 461,
+    "widths": [
+      320,
+      640
+    ]
+  },
+  "obras/des-arts": {
+    "width": 385,
+    "height": 503,
+    "widths": [
+      320,
+      640
+    ]
+  },
+  "obras/costa-esmeralda": {
+    "width": 517,
+    "height": 495,
+    "widths": [
+      320,
+      640
+    ]
+  },
+  "obras/portinari": {
+    "width": 515,
+    "height": 478,
+    "widths": [
+      320,
+      560
+    ]
+  },
+  "obras/barao-da-mantiqueira": {
+    "width": 514,
+    "height": 546,
+    "widths": [
+      320,
+      560
+    ]
+  },
+  "obras/di-cavalcanti": {
+    "width": 507,
+    "height": 548,
+    "widths": [
+      320,
+      560
+    ]
+  },
+  "obras/palmeiras-imperiais": {
+    "width": 492,
+    "height": 549,
+    "widths": [
+      320,
+      560
+    ]
+  },
+  "obras/safira": {
+    "width": 530,
+    "height": 432,
+    "widths": [
+      320,
+      560
+    ]
+  },
+  "obras/jequitiba-ebano-marfim": {
+    "width": 519,
+    "height": 469,
+    "widths": [
+      320,
+      560
+    ]
+  },
+  "obras/cedro-cerejeira": {
+    "width": 533,
+    "height": 533,
+    "widths": [
+      320,
+      560
+    ]
+  },
+  "obras/jeriva-jacaranda": {
+    "width": 463,
+    "height": 498,
+    "widths": [
+      320,
+      560
+    ]
+  },
+  "obras/pau-brasil-jatoba": {
+    "width": 325,
+    "height": 181,
+    "widths": [
+      320,
+      553
+    ]
+  },
+  "obras/manaca": {
+    "width": 325,
+    "height": 200,
+    "widths": [
+      320,
+      553
+    ]
+  },
+  "obras/indianopolis": {
+    "width": 327,
+    "height": 193,
+    "widths": [
+      320,
+      556
+    ]
+  },
+  "obras/di-monaco": {
+    "width": 306,
+    "height": 179,
+    "widths": [
+      320,
+      520
+    ]
+  },
+  "obras/imola": {
+    "width": 327,
+    "height": 175,
+    "widths": [
+      320,
+      556
+    ]
+  },
+  "obras/turmalina": {
+    "width": 322,
+    "height": 193,
+    "widths": [
+      320,
+      547
+    ]
+  },
+  "obras/portal-das-bandeiras": {
+    "width": 309,
+    "height": 188,
+    "widths": [
+      320,
+      525
+    ]
+  },
+  "obras/estoril": {
+    "width": 325,
+    "height": 177,
+    "widths": [
+      320,
+      553
+    ]
+  },
+  "obras/aurora": {
+    "width": 327,
+    "height": 200,
+    "widths": [
+      320,
+      556
+    ]
+  },
+  "obras/adelaide": {
+    "width": 181,
+    "height": 200,
+    "widths": [
+      308
+    ]
+  },
+  "obras/interlagos": {
+    "width": 313,
+    "height": 177,
+    "widths": [
+      320,
+      532
+    ]
+  },
+  "obras/monte-carlo": {
+    "width": 303,
+    "height": 171,
+    "widths": [
+      320,
+      515
+    ]
+  },
+  "obras/san-marino": {
+    "width": 324,
+    "height": 187,
+    "widths": [
+      320,
+      551
+    ]
+  },
+  "obras/regina": {
+    "width": 329,
+    "height": 183,
+    "widths": [
+      320,
+      559
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/*
+ * DESIGN SYSTEM COLI
+ * Fonte unica: DM Sans. Azul Coli em blocos inteiros, Pedra como fundo claro, Grafite no
+ * texto, Bronze so em detalhes finos. Tokens em um lugar so (Tailwind v4 gera as classes).
+ */
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-azul: #273a93; /* Azul Coli: cor de marca, todo fundo azul usa este tom */
+  --color-azul-claro: #3a4ea8; /* so para o grafismo tom sobre tom no azul */
+  --color-noite: #141c4a; /* Azul noite: detalhes, nunca fundo de secao inteira */
+  --color-pedra: #eeeae3; /* fundo claro principal */
+  --color-pedra-escura: #e2dcd2; /* grafismo tom sobre tom na pedra, placeholders */
+  --color-grafite: #2a2c33; /* texto */
+  --color-mute: #5b5e68; /* texto secundario (contraste AA sobre pedra e branco) */
+  --color-bronze: #a27b4e; /* detalhe pontual */
+  --color-bronze-texto: #7d5c35; /* bronze escurecido para texto pequeno com contraste AA */
+  --color-branco: #ffffff;
+  --color-line: rgb(42 44 51 / 0.14);
+  --color-line-light: rgb(255 255 255 / 0.22);
+
+  --text-hero: clamp(2.9rem, 8.2vw, 9rem);
+  --text-display-xl: clamp(2.6rem, 6.4vw, 7rem);
+  --text-display-lg: clamp(2.1rem, 4.4vw, 4.75rem);
+  --text-display-md: clamp(1.6rem, 2.7vw, 3rem);
+  --text-number: clamp(3.4rem, 8.5vw, 9.5rem);
+  --text-lead: clamp(1.3rem, 1.75vw, 1.9rem);
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.9375rem;
+  --text-label: 0.75rem;
+
+  --spacing-gutter: clamp(1.25rem, 4vw, 5rem);
+  --spacing-section: clamp(5.5rem, 12vw, 13rem);
+
+  --radius-frame: 1.5rem;
+  --radius-card: 0.875rem;
+  --radius-control: 999px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-pedra);
+    color: var(--color-grafite);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-azul);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Titulos: DM Sans leve a medio, grande, entrelinha justa. */
+  .display {
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    font-size: var(--text-lead);
+    font-weight: 300;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  /* Etiquetas pequenas em caixa alta, como no brandbook. */
+  .label {
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+  }
+
+  .container-page {
+    width: 100%;
+    max-width: 112rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .section {
+    padding-block: var(--spacing-section);
+  }
+
+  /* Entrada em CSS puro para o texto principal do topo (nao espera o JavaScript). */
+  .rise {
+    animation: rise 1.1s var(--ease-out-expo) both;
+    animation-delay: var(--rise-delay, 0s);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.75rem);
+    }
+  }
+
+  /* Carrossel arrastavel sem barra de rolagem. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .field {
+    width: 100%;
+    border-bottom: 1px solid var(--color-line);
+    background: transparent;
+    padding: 0.85rem 0 0.7rem;
+    font-size: 1rem;
+    color: inherit;
+    transition: border-color 0.3s;
+    border-radius: 0;
+  }
+  .field::placeholder {
+    color: var(--color-mute);
+    opacity: 0.75;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-azul);
+  }
+  .on-azul .field {
+    border-color: var(--color-line-light);
+  }
+  .on-azul .field::placeholder {
+    color: #fff;
+    opacity: 0.6;
+  }
+  .on-azul .field:focus {
+    border-color: #fff;
+  }
+}
+
+/* Lenis (scroll suave) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
