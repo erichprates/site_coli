@@ -3,6 +3,7 @@ import { RevealLines } from "@/components/motion/RevealLines";
 import { Button } from "@/components/ui/Button";
 import { CoPattern } from "@/components/ui/CoPattern";
 import { Confirm } from "@/components/ui/Confirm";
+import { WhatsAppIcon } from "@/components/ui/SocialIcons";
 import { site, whatsappMessages } from "@/content/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { LeadForm } from "./LeadForm";
@@ -43,7 +44,11 @@ export function ContactSection({
             <p className="mt-8 max-w-[38ch] text-body-lg text-branco/90">{text}</p>
             <div className="mt-8 flex flex-col items-start gap-3">
               <Button href={whatsappUrl(whatsappMessage ?? whatsappMessages.default)} external variant="outline-light" size="lg">
-                WhatsApp {site.whatsapp.display}
+                <span className="flex items-center gap-2.5">
+                  <WhatsAppIcon className="size-5 shrink-0" />
+                  <span className="sr-only">WhatsApp </span>
+                  {site.whatsapp.display}
+                </span>
               </Button>
               <p className="text-small text-branco/85">
                 <Confirm text={site.whatsapp.confirm} />

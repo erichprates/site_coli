@@ -5,7 +5,7 @@ type Variant = "azul" | "branco" | "outline" | "outline-light" | "whatsapp";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "group/btn relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-control font-medium tracking-[-0.01em] transition-colors duration-500 ease-out-expo disabled:cursor-not-allowed disabled:opacity-60";
+  "group/btn relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-3 overflow-hidden whitespace-nowrap rounded-control font-medium tracking-[-0.01em] transition-colors duration-500 ease-out-expo disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   azul: "bg-azul text-branco",
@@ -27,7 +27,7 @@ const fills: Record<Variant, string> = {
 const sizes: Record<Size, string> = {
   sm: "h-10 px-5 text-small",
   md: "h-12 px-6 text-small",
-  lg: "h-14 px-8 text-body",
+  lg: "h-14 px-5 text-small sm:px-8 sm:text-body",
 };
 
 export function Arrow({ className = "" }: { className?: string }) {
