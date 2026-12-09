@@ -37,6 +37,8 @@ export type Empreendimento = {
   heroLines: string[];
   concept: { label: string; lines: string[]; paragraphs: string[]; image: MediaImage };
   facts: { value: string; label: string }[];
+  /** Imagem que aparece sozinha, de ponta a ponta, antes da galeria. */
+  feature?: MediaImage;
   gallery: MediaImage[];
   plans: { note: string; items: Planta[] };
   leisure: { lines: string[]; text: string; items: string[]; images: MediaImage[] };
@@ -78,7 +80,7 @@ export const empreendimentos: Empreendimento[] = [
         "São plantas de 2 ou 3 suítes, todas com varanda gourmet. Nas coberturas, a área externa vira a segunda sala da casa.",
         "O lazer se divide entre o térreo e a cobertura: piscina externa, piscina coberta e aquecida, spa, espaços gourmet e churrasqueira com vista para a serra.",
       ],
-      image: img("diamond/varanda", "Varanda gourmet de um apartamento do Diamond com sofá, mesa e vista para o mar e a serra", P),
+      image: img("diamond/entrada", "Entrada do Diamond Residencial, em concreto aparente, vidro e tijolo, com a serra ao fundo", P),
     },
     facts: [
       { value: "76", label: "apartamentos em torre única" },
@@ -86,13 +88,13 @@ export const empreendimentos: Empreendimento[] = [
       { value: "2 ou 3", label: "suítes por apartamento" },
       { value: "2 ou 3", label: "vagas por apartamento" },
     ],
+    feature: img("diamond/fachada", "Fachada do Diamond Residencial vista da esquina, com a serra ao fundo", P),
     gallery: [
       img("diamond/living", "Living integrado à cozinha e à varanda, com madeira nas paredes e luz natural", P),
       img("diamond/fachada-detalhe", "Detalhe da fachada do Diamond, com varandas envidraçadas e tijolo aparente", P),
       img("diamond/varanda", "Varanda gourmet com vista para o mar e a serra", P),
       img("diamond/piscina", "Piscina externa com prainha, jatos d'água, cascata em pedra e palmeiras", P),
       img("diamond/piscina-detalhe", "Jato d'água na prainha da piscina, com espreguiçadeiras ao fundo", P),
-      img("diamond/entrada", "Entrada do Diamond Residencial, em concreto aparente, vidro e tijolo", P),
       img("diamond/fachada-rua", "Esquina do Diamond Residencial vista da calçada, com a serra ao fundo", P),
     ],
     plans: {

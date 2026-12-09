@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CountText } from "@/components/motion/CountText";
 import { FadeUp } from "@/components/motion/FadeUp";
+import { ParallaxImage } from "@/components/motion/Parallax";
 import { RevealImage } from "@/components/motion/RevealImage";
 import { RevealLines } from "@/components/motion/RevealLines";
 import { Gallery } from "@/components/sections/Gallery";
@@ -81,10 +82,10 @@ export default async function EmpreendimentoPage({ params }: Props) {
         {e.hero.render && <RenderTag className="!bottom-4 md:!right-[var(--spacing-gutter)]" />}
       </section>
 
-      {/* O projeto: texto e numeros de um lado, imagem do outro, em uma tela. */}
-      <section className="container-page py-[clamp(4.5rem,9vw,8rem)]">
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:gap-20">
-          <div className="flex flex-col">
+      {/* O projeto: texto e numeros de um lado; do outro, a imagem ocupa a lateral inteira da secao, de cima a baixo e ate a borda da tela. */}
+      <section>
+        <div className="grid lg:grid-cols-2 lg:items-stretch">
+          <div className="flex flex-col px-[var(--spacing-gutter)] py-[clamp(4.5rem,9vw,8rem)] lg:pl-[max(var(--spacing-gutter),calc((100vw-112rem)/2+var(--spacing-gutter)))] lg:pr-[clamp(2.5rem,5vw,5rem)]">
             <p className="label mb-6 text-azul">{e.concept.label}</p>
             <RevealLines lines={e.concept.lines} className="display text-display-lg font-light text-azul" />
             <FadeUp delay={0.15} className="mb-10 mt-7 max-w-[48ch] text-body-lg text-grafite">
@@ -101,15 +102,27 @@ export default async function EmpreendimentoPage({ params }: Props) {
               ))}
             </dl>
           </div>
-          <RevealImage className="aspect-[4/3] rounded-card bg-pedra-escura lg:aspect-auto lg:min-h-[30rem]">
-            <Picture image={e.concept.image} fill sizes="(min-width: 1024px) 48vw, 100vw" />
+          <div className="relative aspect-[4/3] bg-pedra-escura lg:aspect-auto lg:min-h-[34rem]">
+            <ParallaxImage className="!absolute inset-0" amount={10}>
+              <Picture image={e.concept.image} fill sizes="(min-width: 1024px) 50vw, 100vw" />
+            </ParallaxImage>
             {e.concept.image.render && <RenderTag />}
-          </RevealImage>
+          </div>
         </div>
       </section>
 
+      {/* Imagem sozinha, de ponta a ponta, entre o projeto e a galeria. */}
+      {e.feature && (
+        <section className="pt-[clamp(4.5rem,9vw,8rem)]" aria-label={e.feature.alt}>
+          <RevealImage className="aspect-[3/2] bg-pedra-escura lg:aspect-[16/9]">
+            <Picture image={e.feature} fill sizes="100vw" />
+            {e.feature.render && <RenderTag />}
+          </RevealImage>
+        </section>
+      )}
+
       {/* Galeria */}
-      <section className="pb-[clamp(4.5rem,9vw,8rem)]" aria-label="Galeria">
+      <section className="py-[clamp(4.5rem,9vw,8rem)]" aria-label="Galeria">
         <div className="container-page">
           <SectionHeader label="Galeria" lines={["Por dentro", "e por fora."]} />
         </div>
