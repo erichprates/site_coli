@@ -93,9 +93,6 @@ export const empreendimentos: Empreendimento[] = [
       img("diamond/piscina", "Piscina externa com prainha, jatos d'água, cascata em pedra e palmeiras", P),
       img("diamond/piscina-detalhe", "Jato d'água na prainha da piscina, com espreguiçadeiras ao fundo", P),
       img("diamond/entrada", "Entrada do Diamond Residencial, em concreto aparente, vidro e tijolo", P),
-      img("diamond/gourmet-cobertura", "Espaço gourmet na cobertura com mesas, ombrelone e vista para a serra", P),
-      img("diamond/piscina-aquecida", "Piscina coberta e aquecida com raia e iluminação suave", P),
-      img("diamond/spa", "Spa com ofurô, hidromassagem e espreguiçadeiras", P),
       img("diamond/fachada-rua", "Esquina do Diamond Residencial vista da calçada, com a serra ao fundo", P),
     ],
     plans: {
