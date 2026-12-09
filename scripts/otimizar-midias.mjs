@@ -42,6 +42,7 @@ const DPLAN = path.join(DIAMOND, "Plantas");
 const RREAIS = path.join(REMB, "Fotos reais");
 const R3D = path.join(REMB, "Perspectivas 3D");
 const RBOOK = path.join(REMB, "Book e imagens do book");
+const D26 = path.join(RAW, "extraidos", "diamond-2026");
 const XAMB = "extraidos/ambar";
 const XPORT = "extraidos/portfolio";
 const BOOK = (n) => sub(PORT, n);
@@ -59,11 +60,15 @@ const W_SMALL = [320, 640];
 /** key -> { src, crop {t,r,b,l em fracao}, widths, upscale } */
 const jobs = {
   // ---------- Diamond ----------
-  "diamond/fachada": { src: path.join(RAW, "kit", "diamond_fachada.jpg"), widths: [640, 1080, 1600] },
-  "diamond/fachada-dia": { src: find(D3D, "FACHADA", ".tif"), crop: { t: 0.06, b: 0.045 }, widths: W_FULL },
-  "diamond/living": { src: find(D3D, "LIVING", ".tif"), crop: D, widths: W_FULL },
-  "diamond/varanda": { src: find(D3D, "VARANDA", ".tif"), crop: D, widths: W_FULL },
-  "diamond/piscina": { src: find(D3D, "PISCINA.", ".tif"), crop: D, widths: W_FULL },
+  // Perspectivas novas do Diamond, enviadas em 09/12/2026 (sem legenda nas bordas, entram sem recorte).
+  "diamond/fachada": { src: path.join(D26, "fachada.png"), widths: W_FULL },
+  "diamond/fachada-rua": { src: path.join(D26, "fachada-rua.png"), widths: W_FULL },
+  "diamond/fachada-detalhe": { src: path.join(D26, "fachada-detalhe.png"), widths: [640, 1080, 1600] },
+  "diamond/entrada": { src: path.join(D26, "entrada.png"), widths: W_FULL },
+  "diamond/living": { src: path.join(D26, "living.png"), widths: W_FULL },
+  "diamond/varanda": { src: path.join(D26, "varanda.png"), widths: W_FULL },
+  "diamond/piscina": { src: path.join(D26, "piscina.png"), widths: W_FULL },
+  "diamond/piscina-detalhe": { src: path.join(D26, "piscina-detalhe.png"), widths: [640, 1080, 1600] },
   "diamond/piscina-aquecida": { src: find(D3D, "PISCINA_AQUECIDA", ".tif"), crop: D, widths: W_FULL },
   "diamond/spa": { src: find(D3D, "SPA", ".tif"), crop: D, widths: W_FULL },
   "diamond/gourmet-cobertura": { src: find(D3D, "GOURMET_COBERTURA", ".tif"), crop: D, widths: W_FULL },

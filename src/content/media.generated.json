@@ -1,16 +1,7 @@
 {
   "diamond/fachada": {
-    "width": 1600,
-    "height": 1073,
-    "widths": [
-      640,
-      1080,
-      1600
-    ]
-  },
-  "diamond/fachada-dia": {
-    "width": 5000,
-    "height": 3158,
+    "width": 2496,
+    "height": 1664,
     "widths": [
       640,
       1080,
@@ -19,8 +10,8 @@
     ]
   },
   "diamond/living": {
-    "width": 5000,
-    "height": 2520,
+    "width": 2720,
+    "height": 1530,
     "widths": [
       640,
       1080,
@@ -29,8 +20,8 @@
     ]
   },
   "diamond/varanda": {
-    "width": 5000,
-    "height": 2520,
+    "width": 2720,
+    "height": 1530,
     "widths": [
       640,
       1080,
@@ -39,8 +30,8 @@
     ]
   },
   "diamond/piscina": {
-    "width": 5000,
-    "height": 2520,
+    "width": 2640,
+    "height": 1584,
     "widths": [
       640,
       1080,
@@ -915,6 +906,44 @@
       640,
       1080,
       1800
+    ]
+  },
+  "diamond/fachada-rua": {
+    "width": 2496,
+    "height": 1664,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "diamond/fachada-detalhe": {
+    "width": 1817,
+    "height": 2272,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "diamond/entrada": {
+    "width": 2512,
+    "height": 1664,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2200
+    ]
+  },
+  "diamond/piscina-detalhe": {
+    "width": 1824,
+    "height": 2288,
+    "widths": [
+      640,
+      1080,
+      1600
     ]
   }
 }
