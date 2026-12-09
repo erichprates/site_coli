@@ -45,6 +45,8 @@ const RBOOK = path.join(REMB, "Book e imagens do book");
 const XAMB = "extraidos/ambar";
 const XPORT = "extraidos/portfolio";
 const BOOK = (n) => sub(PORT, n);
+/** Foto de obra ampliada por IA (mesma foto, mais nitida), quando ja foi gerada. */
+const IA = (slug) => path.join(RAW, "extraidos", "portfolio-ia", `${slug}.png`);
 
 // Recorte padrao das perspectivas do Diamond: tira a legenda de cima e o texto legal de baixo.
 const D = { t: 0.065, b: 0.095 };
@@ -118,24 +120,38 @@ const jobs = {
   "rembrandt/planta-81": { src: find(R3D, "WhatsApp Image 2025-01-29 at 08.27.46"), widths: [800, 1140], plan: true },
 
   // ---------- Obras entregues: vitrine ----------
-  "obras/agata": { src: find(BOOK("Ágata"), "book_agata_pagina-04"), crop: { l: 0.47, t: 0.475, b: 0.045 }, widths: [640, 990], upscale: 1.5 },
+  "obras/agata": fs.existsSync(IA("agata")) ? { src: IA("agata"), crop: { t: 0.09 }, widths: [640, 1080, 1600] } : { src: find(BOOK("Ágata"), "book_agata_pagina-04"), crop: { l: 0.47, t: 0.475, b: 0.045 }, widths: [640, 990], upscale: 1.5 },
   "obras/agata-piscina": { src: path.join(RAW, XPORT, "p015_2.png"), crop: PF, widths: W_SMALL, upscale: 2 },
-  "obras/renaissance": { src: find(BOOK("Renaissance"), "book_renaissance_pagina-09"), crop: { b: 0.035 }, widths: [640, 1080, 1800] },
+  // Quadro do video de drone das obras entregues (extraido com ffmpeg do video do hero).
+  "obras/drone-torres": { src: path.join(RAW, "extraidos", "video", "drone-torres.jpg"), widths: [640, 1080, 1600] },
+  "obras/drone-ubatuba-1": { src: path.join(RAW, "extraidos", "video", "drone-ubatuba-1.jpg"), widths: [640, 1080, 1600] },
+  "obras/drone-ubatuba-2": { src: path.join(RAW, "extraidos", "video", "drone-ubatuba-2.jpg"), widths: [640, 1080, 1600] },
+  // Fotos atuais das obras de Ubatuba, enviadas em 08/12/2026. A do Diamond e vertical: corta parte do ceu.
+  "diamond/obra-atual": { src: path.join(RAW, "extraidos", "obra", "diamond-obra-2026.png"), crop: { t: 0.27 }, widths: [640, 1080, 1500] },
+  "ambar/obra-atual": { src: path.join(RAW, "extraidos", "obra", "ambar-obra-2026.png"), widths: [640, 1080, 1600] },
+  "obras/drone-torres-2": { src: path.join(RAW, "extraidos", "video", "drone-torres-2.jpg"), widths: [640, 1080, 1600] },
+  "obras/drone-torres-3": { src: path.join(RAW, "extraidos", "video", "drone-torres-3.jpg"), widths: [640, 1080, 1600] },
+  "obras/drone-torres-4": { src: path.join(RAW, "extraidos", "video", "drone-torres-4.jpg"), widths: [640, 1080, 1600] },
+  "obras/renaissance": fs.existsSync(IA("renaissance")) ? { src: IA("renaissance"), widths: [640, 1080, 1800] } : { src: find(BOOK("Renaissance"), "book_renaissance_pagina-09"), crop: { b: 0.035 }, widths: [640, 1080, 1800] },
   "obras/renaissance-torre": { src: path.join(RAW, XPORT, "p005_2.png"), crop: PF, widths: W_SMALL, upscale: 2 },
   "obras/rubi": { src: find(BOOK("Rubi"), "book_rubi_pagina-1"), widths: [640, 1280] },
   "obras/tarsila": { src: find(BOOK("Tarsila"), "book_tarsila_pagina-04"), crop: { l: 0.56, b: 0.03, r: 0.03 }, widths: [480, 740], upscale: 1.5 },
-  "obras/van-gogh": { src: path.join(RAW, XPORT, "p004_1.png"), crop: PF, widths: W_SMALL, upscale: 2 },
-  "obras/pablo-picasso": { src: path.join(RAW, XPORT, "p007_2.png"), crop: PF, widths: W_SMALL, upscale: 2 },
-  "obras/des-arts": { src: path.join(RAW, XPORT, "p009_2.png"), crop: PF, widths: W_SMALL, upscale: 2 },
+  "obras/van-gogh": fs.existsSync(IA("van-gogh")) ? { src: IA("van-gogh"), crop: PF, widths: [480, 900, 1400] } : { src: path.join(RAW, XPORT, "p004_1.png"), crop: PF, widths: W_SMALL, upscale: 2 },
+  "obras/pablo-picasso": fs.existsSync(IA("pablo-picasso")) ? { src: IA("pablo-picasso"), crop: PF, widths: [480, 900, 1400] } : { src: path.join(RAW, XPORT, "p007_2.png"), crop: PF, widths: W_SMALL, upscale: 2 },
+  "obras/des-arts": fs.existsSync(IA("des-arts")) ? { src: IA("des-arts"), crop: PF, widths: [480, 900, 1400] } : { src: path.join(RAW, XPORT, "p009_2.png"), crop: PF, widths: W_SMALL, upscale: 2 },
   "obras/renaissance-living": { src: path.join(RAW, XPORT, "p005_1.png"), crop: PF, widths: W_SMALL, upscale: 1.6 },
   "obras/renaissance-varanda": { src: path.join(RAW, XPORT, "p005_3.png"), crop: PF, widths: W_SMALL, upscale: 1.6 },
   "obras/renaissance-parque": { src: path.join(RAW, XPORT, "p006_1.png"), crop: { t: 0.02, l: 0.01, r: 0.01, b: 0.02 }, widths: W_SMALL, upscale: 1.6 },
   "obras/agata-spa": { src: path.join(RAW, XPORT, "p015_1.png"), crop: { t: 0.1, l: 0.03, r: 0.02, b: 0.02 }, widths: W_SMALL, upscale: 2 },
   "obras/agata-living": { src: path.join(RAW, XPORT, "p015_4.png"), crop: { t: 0.1, l: 0.03, r: 0.02, b: 0.02 }, widths: W_SMALL, upscale: 2 },
   "obras/agata-churrasqueira": { src: path.join(RAW, XPORT, "p015_5.png"), crop: { t: 0.1, l: 0.03, r: 0.02, b: 0.02 }, widths: W_SMALL, upscale: 2 },
-  "obras/parati": { src: find(BOOK("Portfólio"), "portfolio_coli_2023_p010"), crop: { l: 0.557, r: 0.242, t: 0.153, b: 0.69 }, widths: [320, 560], upscale: 1.7 },
-  "obras/angra": { src: find(BOOK("Portfólio"), "portfolio_coli_2023_p010"), crop: { l: 0.557, r: 0.25, t: 0.572, b: 0.284 }, widths: [320, 560], upscale: 1.7 },
-  "obras/costa-esmeralda": { src: path.join(RAW, XPORT, "p018_2.png"), crop: PF, widths: W_SMALL, upscale: 2 },
+  "obras/parati": fs.existsSync(IA("parati")) ? { src: IA("parati"), widths: [480, 900, 1400] } : { src: find(BOOK("Portfólio"), "portfolio_coli_2023_p010"), crop: { l: 0.557, r: 0.242, t: 0.153, b: 0.69 }, widths: [320, 560], upscale: 1.7 },
+  "obras/angra": fs.existsSync(IA("angra")) ? { src: IA("angra"), widths: [480, 900, 1400] } : { src: find(BOOK("Portfólio"), "portfolio_coli_2023_p010"), crop: { l: 0.557, r: 0.25, t: 0.572, b: 0.284 }, widths: [320, 560], upscale: 1.7 },
+  "obras/costa-esmeralda": fs.existsSync(IA("costa-esmeralda")) ? { src: IA("costa-esmeralda"), crop: PF, widths: [480, 900, 1400] } : { src: path.join(RAW, XPORT, "p018_2.png"), crop: PF, widths: W_SMALL, upscale: 2 },
+
+  // ---------- Cidades (Wikimedia Commons, CC BY-SA 4.0, com credito; ver assets-brutos/banco/LEIA-ME.txt) ----------
+  "cidades/ubatuba": { src: path.join(RAW, "banco", "praia-grande-commons.jpg"), widths: [640, 1080, 1400], upscale: 1.3 },
+  "cidades/taubate": { src: path.join(RAW, "banco", "cti-taubate-commons.jpg"), widths: [640, 1080, 1200], upscale: 1.6 },
 
   // ---------- Obras entregues: acervo (miniaturas) ----------
   ...Object.fromEntries(
@@ -147,7 +163,13 @@ const jobs = {
       "turmalina": "p019_3", "portal-das-bandeiras": "p020_2", "estoril": "p020_1", "aurora": "p020_5",
       "adelaide": "p020_4", "interlagos": "p021_1", "monte-carlo": "p021_2", "san-marino": "p021_3",
       "regina": "p021_4",
-    }).map(([k, f]) => [`obras/${k}`, { src: path.join(RAW, XPORT, `${f}.png`), crop: { t: 0.03, l: 0.02, r: 0.02, b: 0.02 }, widths: [320, 560], upscale: 1.7 }]),
+    }).map(([k, f]) => [
+      `obras/${k}`,
+      // Se existir a versao ampliada por IA (assets-brutos/extraidos/portfolio-ia), usa ela, em tamanhos maiores.
+      fs.existsSync(IA(k))
+        ? { src: IA(k), crop: { t: 0.03, l: 0.02, r: 0.02, b: 0.02 }, widths: [480, 900, 1400] }
+        : { src: path.join(RAW, XPORT, `${f}.png`), crop: { t: 0.03, l: 0.02, r: 0.02, b: 0.02 }, widths: [320, 560], upscale: 1.7 },
+    ]),
   ),
 };
 

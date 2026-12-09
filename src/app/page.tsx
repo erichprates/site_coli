@@ -1,58 +1,66 @@
 import { ExpandSection } from "@/components/motion/ExpandSection";
+import { Counter } from "@/components/motion/Counter";
 import { FadeUp } from "@/components/motion/FadeUp";
 import { IntroCurtain } from "@/components/motion/IntroCurtain";
 import { ParallaxImage } from "@/components/motion/Parallax";
-import { RevealImage } from "@/components/motion/RevealImage";
 import { RevealLines } from "@/components/motion/RevealLines";
 import { ScrubText } from "@/components/motion/ScrubText";
-import { ContactSection } from "@/components/sections/ContactSection";
 import { EmpreendimentoCard } from "@/components/sections/EmpreendimentoCard";
 import { HeroVideo } from "@/components/sections/HeroVideo";
 import { Numbers } from "@/components/sections/Numbers";
 import { ObrasCarousel } from "@/components/sections/ObrasCarousel";
+import { PhotoSlides } from "@/components/sections/PhotoSlides";
 import { ArrowLink, Button } from "@/components/ui/Button";
 import { CoMark } from "@/components/ui/CoPattern";
-import { Icon } from "@/components/ui/Icon";
+import { SimpleIcon } from "@/components/ui/SimpleIcon";
 import { Picture, RenderTag } from "@/components/ui/Picture";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { empreendimentos } from "@/content/empreendimentos";
 import { home } from "@/content/home";
-import { vitrine } from "@/content/obras";
+import { obras } from "@/content/obras";
 
 export default function Home() {
-  const [destaque, ...demais] = empreendimentos;
   return (
     <main>
       <IntroCurtain />
       <HeroVideo {...home.hero} />
 
-      {/* Manifesto curto */}
+      {/* Manifesto curto: a frase em destaque, o numero grande e o apoio ao lado */}
       <section className="container-page section">
         <p className="label mb-8 text-azul">{home.manifesto.label}</p>
-        <ScrubText as="h2" text={home.manifesto.text} className="display max-w-[24ch] text-display-lg font-light leading-[1.08] text-azul" />
-        <FadeUp className="mt-10">
-          <ArrowLink href={home.manifesto.link.href} className="text-azul">
-            {home.manifesto.link.label}
-          </ArrowLink>
-        </FadeUp>
+        <ScrubText as="h2" text={home.manifesto.headline} className="display max-w-[15ch] text-display-xl font-light leading-[1.02] text-azul" />
+        <div className="mt-14 grid gap-8 border-t border-line pt-10 md:mt-24 md:grid-cols-12 md:items-end md:gap-6 md:pt-14">
+          <p aria-hidden className="display whitespace-nowrap text-[clamp(6.5rem,21vw,22rem)] font-light leading-[0.78] text-bronze md:col-span-7">
+            <Counter value={home.manifesto.number.value} prefix={home.manifesto.number.prefix} />
+          </p>
+          <FadeUp className="md:col-span-4 md:col-start-9 md:pb-[1.5vw]">
+            <p className="lead text-azul">{home.manifesto.support}</p>
+            <ArrowLink href={home.manifesto.link.href} className="mt-8 text-azul">
+              {home.manifesto.link.label}
+            </ArrowLink>
+          </FadeUp>
+        </div>
       </section>
 
       {/* Empreendimentos a venda */}
       <section className="container-page pb-[var(--spacing-section)]" aria-labelledby="h-empreendimentos">
         <SectionHeader
           label={home.empreendimentos.label}
+          highlight
           lines={home.empreendimentos.lines}
           note={home.empreendimentos.note}
-          action={<ArrowLink href={home.empreendimentos.action.href} className="text-azul">{home.empreendimentos.action.label}</ArrowLink>}
         />
-        <div className="grid gap-x-6 gap-y-14 lg:grid-cols-2 lg:gap-y-20">
-          <div className="lg:col-span-2">
-            <EmpreendimentoCard item={destaque} layout="wide" />
-          </div>
-          {demais.map((e, i) => (
+        <div className="grid gap-6 lg:grid-cols-3">
+          {empreendimentos.map((e, i) => (
             <EmpreendimentoCard key={e.slug} item={e} index={i} />
           ))}
         </div>
+        <FadeUp className="mt-14 flex flex-col items-start gap-6 border-t border-line pt-8 md:mt-20 md:flex-row md:items-center md:justify-between md:pt-10">
+          <p className="lead max-w-[30ch] text-azul">{home.empreendimentos.cta.text}</p>
+          <Button href={home.empreendimentos.cta.href} variant="bronze" size="lg">
+            {home.empreendimentos.cta.label}
+          </Button>
+        </FadeUp>
       </section>
 
       {/* Prova de solidez */}
@@ -82,24 +90,21 @@ export default function Home() {
       {/* Padrao construtivo */}
       <section className="container-page section">
         <SectionHeader label={home.padrao.label} lines={home.padrao.lines} note={home.padrao.note} />
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <RevealImage className="aspect-[4/5] rounded-card bg-pedra-escura lg:sticky lg:top-28 lg:aspect-auto lg:h-[calc(100svh-9rem)] lg:max-h-[46rem]">
-            <Picture image={home.padrao.image} fill sizes="(min-width: 1024px) 60vw, 200vw" />
-            <RenderTag />
-          </RevealImage>
-          <div>
-            <ul>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <FadeUp className="lg:col-span-5">
+            <PhotoSlides images={home.padrao.images} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] rounded-card bg-pedra-escura lg:aspect-auto lg:h-full lg:min-h-[26rem]" />
+          </FadeUp>
+          <div className="flex flex-col lg:col-span-7">
+            <ul className="grid gap-x-12 border-t border-line sm:grid-cols-2">
               {home.padrao.pillars.map((p, i) => (
-                <FadeUp as="li" key={p.title} delay={i * 0.06} className="grid grid-cols-[auto_1fr] gap-x-6 border-b border-line py-9 first:border-t md:gap-x-9 md:py-11">
-                  <Icon name={p.icon} className="size-14 md:size-16" />
-                  <div>
-                    <h3 className="display text-display-md text-azul">{p.title}</h3>
-                    <p className="mt-4 max-w-[42ch] text-body-lg text-mute">{p.text}</p>
-                  </div>
+                <FadeUp as="li" key={p.title} delay={(i % 2) * 0.06} className="border-b border-line py-7 md:py-8">
+                  <SimpleIcon name={p.icon} className="size-7 text-bronze" />
+                  <h3 className="display mt-4 text-[1.375rem] leading-[1.15] text-azul md:text-[1.5rem]">{p.title}</h3>
+                  <p className="mt-2.5 max-w-[38ch] text-body text-mute">{p.text}</p>
                 </FadeUp>
               ))}
             </ul>
-            <FadeUp className="mt-10">
+            <FadeUp className="mt-8">
               <ArrowLink href={home.padrao.link.href} className="text-azul">
                 {home.padrao.link.label}
               </ArrowLink>
@@ -108,42 +113,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Regioes */}
-      <section className="bg-branco">
-        <div className="container-page section">
-          <SectionHeader label={home.regioes.label} lines={home.regioes.lines} note={home.regioes.note} />
-          <div className="grid gap-x-6 gap-y-16 md:grid-cols-2">
-            {home.regioes.items.map((r, i) => (
-              <article key={r.name} className={i === 1 ? "md:mt-28" : ""}>
-                <RevealImage className="aspect-[5/4] rounded-card bg-pedra-escura" delay={i * 0.1}>
-                  <Picture image={r.image} fill sizes="(min-width: 768px) 60vw, 130vw" />
-                  {r.image.render && <RenderTag />}
-                </RevealImage>
-                <FadeUp delay={0.1}>
-                  <p className="label mt-7 text-bronze-texto">{r.cities}</p>
-                  <h3 className="display mt-3 text-display-lg font-light text-azul">{r.name}</h3>
-                  <p className="mt-5 max-w-[40ch] text-body-lg text-mute">{r.text}</p>
-                  <div className="mt-6">
-                    <ArrowLink href={r.link.href} className="text-azul">
-                      {r.link.label}
-                    </ArrowLink>
-                  </div>
-                </FadeUp>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Obras entregues */}
-      <section className="container-page section overflow-x-clip">
+      {/* Obras entregues: vem logo depois do padrao construtivo, no mesmo fundo, entao so tem respiro embaixo. */}
+      <section className="container-page overflow-x-clip pb-[var(--spacing-section)]">
         <SectionHeader
           label={home.obras.label}
           lines={home.obras.lines}
           note={home.obras.note}
-          action={<ArrowLink href={home.obras.action.href} className="text-azul">{home.obras.action.label}</ArrowLink>}
+          action={<Button href={home.obras.action.href}>{home.obras.action.label}</Button>}
         />
-        <ObrasCarousel items={vitrine} />
+        <ObrasCarousel items={obras} />
       </section>
 
       {/* Investir */}
@@ -167,8 +145,6 @@ export default function Home() {
         </div>
         <RenderTag />
       </section>
-
-      <ContactSection lines={home.contato.lines} text={home.contato.text} origem="/#contato" />
     </main>
   );
 }

@@ -15,6 +15,12 @@ type Props = {
   /** Sobre fundo azul. */
   tone?: "light" | "azul";
   submitLabel?: string;
+  /** Esconde a escolha de assunto e envia sempre `interesse` (formulario de um empreendimento). */
+  fixedInteresse?: boolean;
+  /** So nome e WhatsApp, lado a lado (formulario curto do rodape). */
+  mini?: boolean;
+  /** Campos em uma coluna so, para caber em um card estreito. */
+  compact?: boolean;
   /** Mostra o campo de mensagem. */
   withMessage?: boolean;
   successTitle?: string;
@@ -30,7 +36,7 @@ const isStatic = process.env.NEXT_PUBLIC_STATIC === "1";
  * LGPD. Envia para /api/lead com a origem e as UTMs da visita. Se a rota nao existir
  * (publicacao estatica) ou falhar, abre o WhatsApp com os dados ja escritos.
  */
-export function LeadForm({ origem, interesse, tone = "light", submitLabel = "Quero falar com um consultor", withMessage = false, successTitle = "Recebemos seu contato.", successText = "Um consultor da Coli fala com você pelo WhatsApp informado.", onSuccess }: Props) {
+export function LeadForm({ origem, interesse, tone = "light", submitLabel = "Quero falar com um consultor", withMessage = false, fixedInteresse = false, compact = false, mini = false, successTitle = "Recebemos seu contato.", successText = "Um consultor da Coli fala com você pelo WhatsApp informado.", onSuccess }: Props) {
   const id = useId();
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -92,7 +98,7 @@ export function LeadForm({ origem, interesse, tone = "light", submitLabel = "Que
 
   return (
     <form onSubmit={onSubmit} noValidate className={`grid gap-6 ${azul ? "on-azul" : ""}`}>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className={`grid gap-6 ${compact ? "" : mini ? "sm:grid-cols-2" : "md:grid-cols-2"}`}>
         <div>
           <label htmlFor={`${id}-nome`} className={labelCls}>
             Nome
@@ -107,6 +113,7 @@ export function LeadForm({ origem, interesse, tone = "light", submitLabel = "Que
           <input id={`${id}-whats`} name="whatsapp" type="tel" inputMode="numeric" autoComplete="tel-national" required className="field" placeholder="(12) 90000-0000" value={phone} onChange={(e) => setPhone(maskPhone(e.target.value))} aria-invalid={!!errors.whatsapp} aria-describedby={errors.whatsapp ? `${id}-whats-e` : undefined} />
           {errors.whatsapp && <p id={`${id}-whats-e`} className={errCls}>{errors.whatsapp}</p>}
         </div>
+        {!mini && (
         <div>
           <label htmlFor={`${id}-email`} className={labelCls}>
             E-mail <span className="normal-case tracking-normal opacity-80">(opcional)</span>
@@ -114,6 +121,8 @@ export function LeadForm({ origem, interesse, tone = "light", submitLabel = "Que
           <input id={`${id}-email`} name="email" type="email" autoComplete="email" className="field" placeholder="voce@email.com" aria-invalid={!!errors.email} aria-describedby={errors.email ? `${id}-email-e` : undefined} />
           {errors.email && <p id={`${id}-email-e`} className={errCls}>{errors.email}</p>}
         </div>
+        )}
+        {fixedInteresse && interesse ? <input type="hidden" name="interesse" value={interesse} /> : (
         <div>
           <label htmlFor={`${id}-int`} className={labelCls}>
             Interesse
@@ -130,6 +139,7 @@ export function LeadForm({ origem, interesse, tone = "light", submitLabel = "Que
           </select>
           {errors.interesse && <p className={errCls}>{errors.interesse}</p>}
         </div>
+        )}
       </div>
 
       {withMessage && (

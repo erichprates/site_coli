@@ -61,8 +61,11 @@ export function HeroVideo({ headline, support, alt, primary, secondary }: Props)
   const textY = useTransform(p, [0, 1], ["0svh", "-5svh"]);
   const textX = useTransform(p, [0, 1], ["0vw", "3vw"]);
   const textScale = useTransform(p, [0, 1], [1, 0.8]);
-  const hintOpacity = useTransform(p, [0, 0.12], [0.85, 0]);
-  const ctaOpacity = useTransform(p, [0, 0.35], [1, 0]);
+  // Opacidade calculada por funcao, e nao por faixas: com faixas o Framer entrega a animacao
+  // ao navegador (ViewTimeline), que media o progresso errado e deixava o apoio e os botoes
+  // meio apagados ja no topo da pagina.
+  const hintOpacity = useTransform(p, (v) => 0.85 * (1 - Math.min(v / 0.12, 1)));
+  const ctaOpacity = useTransform(p, (v) => 1 - Math.min(v / 0.35, 1));
 
   return (
     <section ref={ref} className={reduced ? "relative h-svh" : "relative h-[150svh]"} aria-label="Abertura">

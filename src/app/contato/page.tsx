@@ -3,7 +3,6 @@ import { FadeUp } from "@/components/motion/FadeUp";
 import { LeadForm } from "@/components/sections/LeadForm";
 import { PageIntro } from "@/components/sections/PageIntro";
 import { Button } from "@/components/ui/Button";
-import { Confirm } from "@/components/ui/Confirm";
 import { site, whatsappMessages } from "@/content/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
@@ -23,9 +22,6 @@ export default function Contato() {
         <FadeUp>
           <h2 className="label text-mute">WhatsApp</h2>
           <p className="display mt-3 text-display-md text-azul">{site.whatsapp.display}</p>
-          <p className="mt-2 text-small">
-            <Confirm text={site.whatsapp.confirm} />
-          </p>
           <div className="mt-6">
             <Button href={whatsappUrl(whatsappMessages["/contato"] ?? whatsappMessages.default)} external variant="whatsapp" size="lg">
               Chamar no WhatsApp
@@ -70,17 +66,10 @@ export default function Contato() {
             <div className="border-b border-line py-5">
               <dt className="label text-mute">Horário e telefone</dt>
               <dd className="mt-2 text-body-lg">
-                <Confirm text="[A CONFIRMAR: telefone fixo e horário de atendimento]" />
-              </dd>
-            </div>
-            <div className="border-b border-line py-5">
-              <dt className="label text-mute">Redes</dt>
-              <dd className="mt-2 space-y-1 text-body-lg">
-                {site.social.map((s) => (
-                  <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="block text-azul underline-offset-4 hover:underline">
-                    {s.label} {s.handle}
-                  </a>
-                ))}
+                <span className="block">{site.horario}</span>
+                <a href={`tel:+${site.whatsapp.number}`} className="mt-1 block text-azul underline-offset-4 hover:underline">
+                  {site.whatsapp.display}
+                </a>
               </dd>
             </div>
           </dl>

@@ -477,29 +477,12 @@
       1140
     ]
   },
-  "obras/agata": {
-    "width": 964,
-    "height": 618,
-    "widths": [
-      640,
-      990
-    ]
-  },
   "obras/agata-piscina": {
     "width": 326,
     "height": 240,
     "widths": [
       320,
       640
-    ]
-  },
-  "obras/renaissance": {
-    "width": 1819,
-    "height": 1242,
-    "widths": [
-      640,
-      1080,
-      1800
     ]
   },
   "obras/renaissance-torre": {
@@ -524,213 +507,6 @@
     "widths": [
       480,
       740
-    ]
-  },
-  "obras/van-gogh": {
-    "width": 386,
-    "height": 513,
-    "widths": [
-      320,
-      640
-    ]
-  },
-  "obras/pablo-picasso": {
-    "width": 535,
-    "height": 461,
-    "widths": [
-      320,
-      640
-    ]
-  },
-  "obras/des-arts": {
-    "width": 385,
-    "height": 503,
-    "widths": [
-      320,
-      640
-    ]
-  },
-  "obras/costa-esmeralda": {
-    "width": 517,
-    "height": 495,
-    "widths": [
-      320,
-      640
-    ]
-  },
-  "obras/portinari": {
-    "width": 515,
-    "height": 478,
-    "widths": [
-      320,
-      560
-    ]
-  },
-  "obras/barao-da-mantiqueira": {
-    "width": 514,
-    "height": 546,
-    "widths": [
-      320,
-      560
-    ]
-  },
-  "obras/di-cavalcanti": {
-    "width": 507,
-    "height": 548,
-    "widths": [
-      320,
-      560
-    ]
-  },
-  "obras/palmeiras-imperiais": {
-    "width": 492,
-    "height": 549,
-    "widths": [
-      320,
-      560
-    ]
-  },
-  "obras/safira": {
-    "width": 530,
-    "height": 432,
-    "widths": [
-      320,
-      560
-    ]
-  },
-  "obras/jequitiba-ebano-marfim": {
-    "width": 519,
-    "height": 469,
-    "widths": [
-      320,
-      560
-    ]
-  },
-  "obras/cedro-cerejeira": {
-    "width": 533,
-    "height": 533,
-    "widths": [
-      320,
-      560
-    ]
-  },
-  "obras/jeriva-jacaranda": {
-    "width": 463,
-    "height": 498,
-    "widths": [
-      320,
-      560
-    ]
-  },
-  "obras/pau-brasil-jatoba": {
-    "width": 325,
-    "height": 181,
-    "widths": [
-      320,
-      553
-    ]
-  },
-  "obras/manaca": {
-    "width": 325,
-    "height": 200,
-    "widths": [
-      320,
-      553
-    ]
-  },
-  "obras/indianopolis": {
-    "width": 327,
-    "height": 193,
-    "widths": [
-      320,
-      556
-    ]
-  },
-  "obras/di-monaco": {
-    "width": 306,
-    "height": 179,
-    "widths": [
-      320,
-      520
-    ]
-  },
-  "obras/imola": {
-    "width": 327,
-    "height": 175,
-    "widths": [
-      320,
-      556
-    ]
-  },
-  "obras/turmalina": {
-    "width": 322,
-    "height": 193,
-    "widths": [
-      320,
-      547
-    ]
-  },
-  "obras/portal-das-bandeiras": {
-    "width": 309,
-    "height": 188,
-    "widths": [
-      320,
-      525
-    ]
-  },
-  "obras/estoril": {
-    "width": 325,
-    "height": 177,
-    "widths": [
-      320,
-      553
-    ]
-  },
-  "obras/aurora": {
-    "width": 327,
-    "height": 200,
-    "widths": [
-      320,
-      556
-    ]
-  },
-  "obras/adelaide": {
-    "width": 181,
-    "height": 200,
-    "widths": [
-      308
-    ]
-  },
-  "obras/interlagos": {
-    "width": 313,
-    "height": 177,
-    "widths": [
-      320,
-      532
-    ]
-  },
-  "obras/monte-carlo": {
-    "width": 303,
-    "height": 171,
-    "widths": [
-      320,
-      515
-    ]
-  },
-  "obras/san-marino": {
-    "width": 324,
-    "height": 187,
-    "widths": [
-      320,
-      551
-    ]
-  },
-  "obras/regina": {
-    "width": 329,
-    "height": 183,
-    "widths": [
-      320,
-      559
     ]
   },
   "obras/renaissance-living": {
@@ -781,20 +557,364 @@
       640
     ]
   },
-  "obras/parati": {
-    "width": 319,
-    "height": 176,
+  "obras/drone-torres": {
+    "width": 3840,
+    "height": 2160,
     "widths": [
-      320,
-      542
+      640,
+      1080,
+      1600
+    ]
+  },
+  "obras/drone-torres-2": {
+    "width": 3840,
+    "height": 2160,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "obras/drone-torres-3": {
+    "width": 3840,
+    "height": 2160,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "obras/drone-torres-4": {
+    "width": 3840,
+    "height": 2160,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "obras/drone-ubatuba-1": {
+    "width": 3840,
+    "height": 2160,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "obras/drone-ubatuba-2": {
+    "width": 3840,
+    "height": 2160,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "diamond/obra-atual": {
+    "width": 1530,
+    "height": 1545,
+    "widths": [
+      640,
+      1080,
+      1500
+    ]
+  },
+  "ambar/obra-atual": {
+    "width": 2289,
+    "height": 1514,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "cidades/ubatuba": {
+    "width": 1080,
+    "height": 607,
+    "widths": [
+      640,
+      1080,
+      1400
+    ]
+  },
+  "cidades/taubate": {
+    "width": 750,
+    "height": 468,
+    "widths": [
+      640,
+      1080,
+      1200
+    ]
+  },
+  "obras/portinari": {
+    "width": 2222,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/di-cavalcanti": {
+    "width": 2074,
+    "height": 2238,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/palmeiras-imperiais": {
+    "width": 2074,
+    "height": 2309,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/jequitiba-ebano-marfim": {
+    "width": 2275,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/cedro-cerejeira": {
+    "width": 2074,
+    "height": 2067,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/manaca": {
+    "width": 3337,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/indianopolis": {
+    "width": 3467,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/imola": {
+    "width": 3823,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/estoril": {
+    "width": 3758,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/barao-da-mantiqueira": {
+    "width": 2074,
+    "height": 2206,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/van-gogh": {
+    "width": 2041,
+    "height": 2708,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/pablo-picasso": {
+    "width": 2302,
+    "height": 1987,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/des-arts": {
+    "width": 2041,
+    "height": 2675,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/parati": {
+    "width": 3915,
+    "height": 2160,
+    "widths": [
+      480,
+      900,
+      1400
     ]
   },
   "obras/angra": {
-    "width": 306,
-    "height": 162,
+    "width": 4050,
+    "height": 2160,
     "widths": [
-      320,
-      520
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/costa-esmeralda": {
+    "width": 2071,
+    "height": 1987,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/safira": {
+    "width": 2532,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/jeriva-jacaranda": {
+    "width": 2074,
+    "height": 2240,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/pau-brasil-jatoba": {
+    "width": 3660,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/di-monaco": {
+    "width": 3499,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/turmalina": {
+    "width": 3401,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/portal-das-bandeiras": {
+    "width": 3370,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/aurora": {
+    "width": 3337,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/adelaide": {
+    "width": 2074,
+    "height": 2276,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/interlagos": {
+    "width": 3629,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/monte-carlo": {
+    "width": 3629,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/san-marino": {
+    "width": 3531,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/regina": {
+    "width": 3660,
+    "height": 2052,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "obras/agata": {
+    "width": 3360,
+    "height": 1966,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "obras/renaissance": {
+    "width": 3152,
+    "height": 2160,
+    "widths": [
+      640,
+      1080,
+      1800
     ]
   }
 }

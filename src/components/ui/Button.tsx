@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type Variant = "azul" | "branco" | "outline" | "outline-light" | "whatsapp";
+type Variant = "azul" | "bronze" | "branco" | "outline" | "outline-light" | "whatsapp";
 type Size = "sm" | "md" | "lg";
 
 const base =
@@ -9,6 +9,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   azul: "bg-azul text-branco",
+  bronze: "bg-bronze text-branco",
   branco: "bg-branco text-azul",
   outline: "border border-grafite/30 text-grafite hover:border-azul hover:text-branco",
   "outline-light": "border border-branco/50 text-branco hover:border-branco hover:text-azul",
@@ -18,6 +19,7 @@ const variants: Record<Variant, string> = {
 /** Cor que sobe por dentro do botao no hover. */
 const fills: Record<Variant, string> = {
   azul: "bg-noite",
+  bronze: "bg-bronze-texto",
   branco: "bg-pedra",
   outline: "bg-azul",
   "outline-light": "bg-branco",

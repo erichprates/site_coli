@@ -20,25 +20,35 @@ export type Empreendimento = {
   district: string;
   region: "Litoral Norte" | "Vale do Paraíba";
   momento: Momento;
-  /** Uma linha para o card e para a busca. */
+  /** Uma linha com os numeros, para a abertura da pagina e para a busca. */
   summary: string;
-  /** Destaques curtos para o card. */
+  /** Frase do card: o que o empreendimento tem de proprio, sem repetir os dados da lista. */
+  pitch: string;
+  /** Dados do card. O primeiro e sempre a tipologia (suites ou dormitorios) e ganha destaque. */
   highlights: string[];
   cover: MediaImage;
+  /** Logo do empreendimento em branco, com fundo transparente, para usar sobre a foto. */
+  logo: { src: string; width: number; height: number };
   hero: MediaImage;
+  /** Video curto do empreendimento (mp4 em /media/video), sem som. Com ele, o painel da pagina "A venda" toca o video no lugar da foto. */
+  video?: string;
+  /** Segundo em que o video comeca a tocar no card. */
+  videoStart?: number;
   heroLines: string[];
   concept: { label: string; lines: string[]; paragraphs: string[]; image: MediaImage };
   facts: { value: string; label: string }[];
   gallery: MediaImage[];
   plans: { note: string; items: Planta[] };
   leisure: { lines: string[]; text: string; items: string[]; images: MediaImage[] };
-  location: { lines: string[]; address: string; mapQuery: string; text: string; points: { label: string; value: string }[] };
+  location: { lines: string[]; address: string; mapQuery: string; text: string; points: { label: string; value: string; note?: string }[] };
   /** Some quando o empreendimento esta pronto. */
   progress?: { label: string; lines: string[]; paragraphs: string[]; photos: MediaImage[] };
   /** Fotos reais pequenas (registro), para empreendimento pronto. */
   realPhotos?: { lines: string[]; text: string; photos: MediaImage[] };
   specs: { label: string; value: string }[];
   legal: string;
+  /** Endereco da landing page completa do empreendimento. Sem ele, o botao "Ver a pagina completa" nao aparece. */
+  lp?: string;
   seo: { title: string; description: string };
 };
 
@@ -47,16 +57,19 @@ const P = { render: true };
 export const empreendimentos: Empreendimento[] = [
   {
     slug: "diamond",
-    name: "Diamond Residencial",
+    name: "Diamond",
     city: "Ubatuba",
     district: "Praia das Toninhas",
     region: "Litoral Norte",
     momento: "Obra retomada",
     summary: "Apartamentos e coberturas de 78 a 190 m², a poucos metros da Praia das Toninhas.",
-    highlights: ["78,86 a 190,51 m²", "2 ou 3 suítes", "Lazer no térreo e na cobertura"],
+    pitch: "Torre única a poucos metros da areia, com varanda gourmet em todas as plantas.",
+    highlights: ["2 ou 3 suítes", "78,86 a 190,51 m²", "Lazer no térreo e na cobertura"],
     cover: img("diamond/fachada", "Fachada do Diamond Residencial ao entardecer, com varandas largas e térreo em tijolo aparente", P),
+    logo: { src: "/media/logos/diamond.webp", width: 900, height: 351 },
     hero: img("diamond/fachada", "Fachada do Diamond Residencial na Praia das Toninhas, em Ubatuba", P),
-    heroLines: ["Diamond", "Residencial"],
+    video: "/media/video/diamond.mp4",
+    heroLines: ["Diamond"],
     concept: {
       label: "O projeto",
       lines: ["Varanda larga,", "mar por perto."],
@@ -102,7 +115,7 @@ export const empreendimentos: Empreendimento[] = [
     },
     leisure: {
       lines: ["Lazer no térreo", "e na cobertura."],
-      text: "Áreas comuns pensadas para o dia de praia e para o dia de chuva.",
+      text: "Onze espaços para o ano inteiro, da piscina ao sol ao cinema.",
       items: [
         "Piscina externa",
         "Piscina coberta e aquecida",
@@ -131,9 +144,11 @@ export const empreendimentos: Empreendimento[] = [
       mapQuery: "Av. Caraguatatuba, Praia das Toninhas, Ubatuba, SP",
       text: "As Toninhas reúnem mar para banho e para surf, quiosques com boa estrutura e acesso direto pela rodovia Rio-Santos. O centro de Ubatuba fica a cerca de 20 minutos de carro.",
       points: [
-        { label: "Praia das Toninhas", value: "A poucos metros" },
-        { label: "Centro de Ubatuba", value: "Cerca de 20 min de carro" },
-        { label: "Praia Grande", value: "[A CONFIRMAR: distância]" },
+        { label: "Praia das Toninhas", value: "A poucos metros", note: "Mar para banho e para surf" },
+        { label: "Praia da Enseada", value: "Cerca de 1 km", note: "A praia vizinha, de mar calmo" },
+        { label: "Praia Grande", value: "Cerca de 2 km", note: "Depois do mirante, com quiosques e ciclovia" },
+        { label: "Rodovia Rio-Santos", value: "Acesso direto", note: "Na altura do km 56" },
+        { label: "Centro de Ubatuba", value: "Cerca de 8 km", note: "Uns 20 minutos de carro" },
       ],
     },
     progress: {
@@ -167,7 +182,7 @@ export const empreendimentos: Empreendimento[] = [
       "Perspectivas artísticas. Móveis, utensílios e equipamentos não fazem parte do memorial descritivo. O detalhamento de serviços, equipamentos e acabamentos consta no memorial descritivo. Metragens e imagens sujeitas a alterações.",
     seo: {
       title: "Diamond Residencial: apartamentos nas Toninhas, Ubatuba",
-      description: "Apartamentos e coberturas de 78 a 190 m² com 2 ou 3 suítes na Praia das Toninhas, em Ubatuba. Obra retomada. Conheça as plantas.",
+      description: "Apartamentos e coberturas de 78 a 190 m² com 2 ou 3 suítes na Praia das Toninhas, em Ubatuba. Obra retomada. Conheça o projeto.",
     },
   },
   {
@@ -178,8 +193,10 @@ export const empreendimentos: Empreendimento[] = [
     region: "Litoral Norte",
     momento: "Em obras",
     summary: "Apartamentos de 67 a 79 m² com 2 suítes ou 3 dormitórios, nas Toninhas.",
-    highlights: ["67,45 a 79,85 m²", "2 suítes ou 3 dormitórios", "Piscina na cobertura"],
+    pitch: "Sala e cozinha integradas à varanda gourmet, com lavabo em todas as plantas.",
+    highlights: ["2 suítes ou 3 dormitórios", "67,45 a 79,85 m²", "Piscina e spa na cobertura"],
     cover: img("ambar/fachada", "Fachada do residencial Âmbar, com varandas brancas e detalhes em madeira", P),
+    logo: { src: "/media/logos/ambar.webp", width: 900, height: 334 },
     hero: img("ambar/fachada", "Fachada do residencial Âmbar na Praia das Toninhas, em Ubatuba", P),
     heroLines: ["Âmbar"],
     concept: {
@@ -238,8 +255,11 @@ export const empreendimentos: Empreendimento[] = [
       mapQuery: "Rua B, 114, Toninhas, Ubatuba, SP",
       text: "O Âmbar está no mesmo bairro do Diamond, do Ágata, do Rubi e do Safira. É uma região que a Coli conhece rua por rua.",
       points: [
-        { label: "Praia das Toninhas", value: "[A CONFIRMAR: distância]" },
-        { label: "Centro de Ubatuba", value: "Cerca de 20 min de carro" },
+        { label: "Praia das Toninhas", value: "A poucos passos", note: "Mar para banho e para surf" },
+        { label: "Praia da Enseada", value: "Cerca de 1 km", note: "A praia vizinha, de mar calmo" },
+        { label: "Praia Grande", value: "Cerca de 2 km", note: "Depois do mirante, com quiosques e ciclovia" },
+        { label: "Rodovia Rio-Santos", value: "Acesso direto", note: "Na altura do km 56" },
+        { label: "Centro de Ubatuba", value: "Cerca de 8 km", note: "Uns 20 minutos de carro" },
       ],
     },
     progress: {
@@ -267,7 +287,7 @@ export const empreendimentos: Empreendimento[] = [
       "Perspectivas artísticas. Móveis, utensílios e equipamentos de decoração dos apartamentos e das áreas comuns não fazem parte do memorial descritivo. Metragens e imagens sujeitas a alterações.",
     seo: {
       title: "Âmbar: apartamentos na Praia das Toninhas, Ubatuba",
-      description: "Apartamentos de 67 a 79 m² com 2 suítes ou 3 dormitórios na Praia das Toninhas, em Ubatuba. Em obras. Conheça as plantas.",
+      description: "Apartamentos de 67 a 79 m² com 2 suítes ou 3 dormitórios na Praia das Toninhas, em Ubatuba. Em obras. Conheça o projeto.",
     },
   },
   {
@@ -278,9 +298,12 @@ export const empreendimentos: Empreendimento[] = [
     region: "Vale do Paraíba",
     momento: "Pronto para morar",
     summary: "Apartamentos de 70 a 81 m² com 2 ou 3 dormitórios e varanda gourmet, em Taubaté.",
-    highlights: ["70,77 a 81,84 m²", "2 ou 3 dormitórios", "Varanda gourmet com churrasqueira"],
+    pitch: "Torre única de 15 pavimentos, pronta para morar, com varanda gourmet com churrasqueira nos apartamentos.",
+    highlights: ["2 ou 3 dormitórios, com suíte", "70,77 a 81,84 m²", "Piscina, sauna e salão de festas"],
     cover: img("rembrandt/fachada-ceu", "Torre do residencial Rembrandt, com 15 pavimentos e faixas em tom de tijolo", P),
+    logo: { src: "/media/logos/rembrandt.webp", width: 822, height: 900 },
     hero: img("rembrandt/fachada-ceu", "Torre do residencial Rembrandt, em Taubaté", P),
+    video: "/media/video/rembrandt.mp4",
     heroLines: ["Rembrandt"],
     concept: {
       label: "O projeto",
@@ -335,8 +358,11 @@ export const empreendimentos: Empreendimento[] = [
       mapQuery: "Rua Professor Joffre Alves Furquim, 161, Taubaté, SP",
       text: "Taubaté é a cidade onde a Coli mais construiu no Vale: Des Arts, Tarsila do Amaral e as seis torres do Renaissance. O Rembrandt continua essa história.",
       points: [
-        { label: "Via Dutra", value: "[A CONFIRMAR: distância]" },
-        { label: "Centro de Taubaté", value: "[A CONFIRMAR: distância]" },
+        { label: "Taubaté Shopping", value: "Cerca de 400 m", note: "Lojas, cinema e restaurantes" },
+        { label: "Avenida Itália", value: "Poucas quadras", note: "Padarias, restaurantes e serviços" },
+        { label: "Parque Municipal Cesar Varejão", value: "Poucas quadras", note: "Área verde para caminhar" },
+        { label: "Centro de Taubaté", value: "Fácil acesso", note: "Pelas avenidas do bairro" },
+        { label: "Via Dutra", value: "A poucos minutos", note: "Ligação com São Paulo e o Rio" },
       ],
     },
     realPhotos: {

@@ -53,7 +53,7 @@ export function Header() {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-gutter pt-3 md:pt-5">
         <div
           className={`pointer-events-auto flex w-full items-center justify-between gap-6 transition-all duration-700 ease-out-expo ${light ? "text-branco" : "text-azul"} ${
-            compact ? "max-w-[58rem] rounded-full bg-azul py-2 pl-6 pr-2 shadow-[0_12px_40px_-12px_rgb(20_28_74/0.55)]" : "max-w-[112rem] rounded-none bg-transparent py-2 pl-0 pr-0"
+            compact ? "max-w-[64rem] rounded-full bg-azul py-2 pl-6 pr-2 shadow-[0_12px_40px_-12px_rgb(20_28_74/0.55)]" : "max-w-[112rem] rounded-none bg-transparent py-2 pl-0 pr-0"
           }`}
         >
           <Link href="/" aria-label="Coli, página inicial" className="flex shrink-0 items-center">
@@ -68,10 +68,10 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`group relative whitespace-nowrap rounded-full px-4 py-2 text-small font-medium tracking-[-0.01em] transition-colors duration-300 ${light ? "hover:bg-branco/12" : "hover:bg-azul/8"}`}
+                  className={`group relative whitespace-nowrap rounded-full px-2.5 py-2 xl:px-4 text-small font-medium tracking-[-0.01em] transition-colors duration-300 ${light ? "hover:bg-branco/12" : "hover:bg-azul/8"}`}
                 >
                   {item.label}
-                  <span aria-hidden className={`absolute inset-x-4 bottom-1 h-px origin-left bg-current transition-transform duration-500 ease-out-expo ${active ? "scale-x-100" : "scale-x-0"}`} />
+                  <span aria-hidden className={`absolute inset-x-2.5 bottom-1 h-px xl:inset-x-4 origin-left bg-current transition-transform duration-500 ease-out-expo ${active ? "scale-x-100" : "scale-x-0"}`} />
                 </Link>
               );
             })}

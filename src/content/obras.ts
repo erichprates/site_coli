@@ -13,7 +13,7 @@ export type Obra = {
   region: Regiao;
   /** Ano usado para ordenar e agrupar por decada. */
   year: number;
-  /** Como o ano aparece (ex.: "2014 a 2020"). */
+  /** Como o ano aparece (ex.: "2014 a 2022"). */
   yearLabel?: string;
   units: number;
   /** Area construida em m², quando o portfolio informa. */
@@ -28,9 +28,9 @@ const foto = (slug: string, name: string, city: string, render = false) =>
   img(`obras/${slug}`, `${render ? "Perspectiva da fachada" : "Fachada"} do residencial ${name}, em ${city}`, { render });
 
 export const obras: Obra[] = [
+  { slug: "renaissance", name: "Renaissance", city: "Taubaté", region: "Vale do Paraíba", year: 2022, yearLabel: "2014 a 2022", units: 480, area: 94692.96, vitrine: true, image: img("obras/renaissance", "Piscina e torres do condomínio Renaissance, em Taubaté"), note: "Seis torres e 480 apartamentos. A maior obra da Coli." },
   { slug: "agata", name: "Ágata", city: "Ubatuba", region: "Litoral Norte", year: 2021, units: 68, area: 6211.61, vitrine: true, image: foto("agata", "Ágata", "Ubatuba", true), note: "68 apartamentos nas Toninhas, a poucos metros da praia." },
   { slug: "van-gogh", name: "Van Gogh", city: "Lorena", region: "Vale do Paraíba", year: 2021, units: 60, area: 5386.67, vitrine: true, image: foto("van-gogh", "Van Gogh", "Lorena", true), note: "Torre de 60 apartamentos em Lorena." },
-  { slug: "renaissance", name: "Renaissance", city: "Taubaté", region: "Vale do Paraíba", year: 2020, yearLabel: "2014 a 2020", units: 480, area: 94692.96, vitrine: true, image: img("obras/renaissance", "Piscina e torres do condomínio Renaissance, em Taubaté"), note: "Seis torres e 480 apartamentos. A maior obra da Coli." },
   { slug: "rubi", name: "Rubi", city: "Ubatuba", region: "Litoral Norte", year: 2018, units: 45, area: 3780.53, vitrine: true, image: foto("rubi", "Rubi", "Ubatuba", true), note: "45 apartamentos na Praia das Toninhas." },
   { slug: "safira", name: "Safira", city: "Ubatuba", region: "Litoral Norte", year: 2017, units: 54, area: 4423.11, image: foto("safira", "Safira", "Ubatuba", true) },
   { slug: "tarsila-do-amaral", name: "Tarsila do Amaral", city: "Taubaté", region: "Vale do Paraíba", year: 2016, units: 136, area: 12864.73, vitrine: true, image: foto("tarsila", "Tarsila do Amaral", "Taubaté"), note: "136 apartamentos em torre de 17 andares, em Taubaté." },

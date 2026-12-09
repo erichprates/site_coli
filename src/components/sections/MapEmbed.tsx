@@ -1,16 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CoPattern } from "@/components/ui/CoPattern";
 
-/** Mapa do Google carregado so quando a pessoa pede, para nao pesar a pagina. */
+/**
+ * Mapa do Google. Carrega sozinho quando a secao chega perto da tela, para nao pesar a abertura
+ * da pagina; ate la (e se o navegador bloquear) ficam o botao e o link para o Google Maps.
+ */
 export function MapEmbed({ query, title }: { query: string; title: string }) {
   const [on, setOn] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   const q = encodeURIComponent(query);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setOn(true);
+        io.disconnect();
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-azul sm:aspect-[16/10]">
+    <div ref={box} className="relative aspect-[4/5] overflow-hidden rounded-card bg-azul sm:aspect-[16/10]">
       {on ? (
-        <iframe title={title} src={`https://www.google.com/maps?q=${q}&z=15&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 size-full border-0" />
+        <iframe title={title} src={`https://www.google.com/maps?q=${q}&z=15&output=embed`} referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 size-full border-0" />
       ) : (
         <>
           <CoPattern className="text-azul-claro" />

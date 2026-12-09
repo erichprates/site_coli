@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
+import type { Post } from "@/content/blog";
 import type { Empreendimento } from "@/content/empreendimentos";
-import type { Obra } from "@/content/obras";
-import type { Ficha } from "@/content/obras-ficha";
 import { site } from "@/content/site";
 import { largest } from "@/lib/media";
 
@@ -83,16 +82,33 @@ export const empreendimentoLd = (e: Empreendimento) => ({
   brand: { "@id": ORG_ID },
 });
 
-export const obraLd = (o: Obra, f: Ficha) => ({
+/** Post do blog. */
+export const blogPostingLd = (p: Post) => ({
   "@context": "https://schema.org",
-  "@type": "ApartmentComplex",
-  name: `Residencial ${o.name}`,
-  url: abs(`/obras-entregues/${o.slug}`),
-  ...(o.image ? { image: abs(largest(o.image)) } : {}),
-  address: addressLd(f.address, o.city),
-  numberOfAccommodationUnits: o.units,
-  yearBuilt: o.year,
-  brand: { "@id": ORG_ID },
+  "@type": "BlogPosting",
+  headline: p.title,
+  description: p.description,
+  url: abs(`/blog/${p.slug}`),
+  mainEntityOfPage: abs(`/blog/${p.slug}`),
+  image: abs(largest(p.cover)),
+  datePublished: p.date,
+  dateModified: p.date,
+  articleSection: p.category,
+  inLanguage: "pt-BR",
+  author: { "@id": ORG_ID },
+  publisher: { "@id": ORG_ID },
+});
+
+/** Lista de posts do blog. */
+export const blogLd = (posts: Post[]) => ({
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": `${site.url}/blog#blog`,
+  url: abs("/blog"),
+  name: `Blog ${site.name}`,
+  inLanguage: "pt-BR",
+  publisher: { "@id": ORG_ID },
+  blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: abs(`/blog/${p.slug}`), datePublished: p.date })),
 });
 
 /**

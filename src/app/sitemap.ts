@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
+import { posts } from "@/content/blog";
 import { empreendimentos } from "@/content/empreendimentos";
-import { obras } from "@/content/obras";
 import { site } from "@/content/site";
 
 export const dynamic = "force-static";
@@ -15,11 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/obras-entregues", 0.8),
     entry("/a-coli", 0.7),
     entry("/investir", 0.7),
+    entry("/blog", 0.7, "weekly"),
+    ...posts.map((p) => ({ ...entry(`/blog/${p.slug}`, 0.6), lastModified: new Date(`${p.date}T12:00:00Z`) })),
     entry("/contato", 0.6),
     entry("/corretores", 0.5),
     entry("/cliente", 0.5),
     entry("/terrenos", 0.5),
-    ...obras.map((o) => entry(`/obras-entregues/${o.slug}`, 0.4, "yearly")),
     entry("/privacidade", 0.2, "yearly"),
   ];
 }

@@ -5,26 +5,28 @@ import { img } from "@/lib/media";
 export const home = {
   hero: {
     headline: ["Construímos", "o que permanece."],
-    support: "Há mais de 40 anos no Vale do Paraíba e no Litoral Norte de São Paulo.",
+    support: "Mais de 40 anos de obras entregues. A força de sempre, agora em movimento.",
     alt: "Mar de Ubatuba visto de cima, com as ondas chegando à praia",
     primary: { label: "Ver empreendimentos", href: "/empreendimentos" },
     secondary: { label: "Falar com um consultor", href: "/contato" },
   },
   manifesto: {
     label: "Coli",
-    text: "Quem compra Coli compra um histórico, não uma promessa. São mais de 30 empreendimentos entregues, de pé, nas mesmas cidades onde continuamos construindo.",
+    headline: "Quem compra Coli compra um histórico, não uma promessa.",
+    support: "São mais de 50 torres entregues, com estrutura feita para atravessar gerações.",
+    number: { value: 50, prefix: "+" },
     link: { label: "Conheça a Coli", href: "/a-coli" },
   },
   empreendimentos: {
-    label: "À venda",
-    lines: ["Três endereços.", "Um mesmo padrão."],
-    note: "Dois no Litoral Norte, um no Vale do Paraíba. Os valores são conversados com um consultor.",
-    action: { label: "Ver todos", href: "/empreendimentos" },
+    label: "À venda agora",
+    lines: ["Escolha o seu", "apartamento Coli."],
+    note: "Dois no Litoral Norte, um no Vale do Paraíba. Escolha um para ver o projeto, o lazer e a localização.",
+    cta: { text: "Prefere ver de perto? Visite o estande em Ubatuba ou o Rembrandt pronto, em Taubaté.", label: "Agendar uma visita", href: "/contato" },
   },
   solidez: {
     label: "Solidez",
     lines: ["Décadas de obra", "entregue."],
-    text: "Da primeira entrega, em Ubatuba, às seis torres do Renaissance, em Taubaté.",
+    text: "Uma marca forte não se inventa. Ela se constrói, obra a obra, pessoa a pessoa.",
     numbers: [
       { value: 40, prefix: "+", label: "anos de história" },
       { value: 30, prefix: "+", label: "empreendimentos entregues" },
@@ -35,9 +37,15 @@ export const home = {
   },
   padrao: {
     label: "Padrão construtivo Coli",
-    lines: ["O que ninguém vê", "também é bem feito."],
+    lines: ["O detalhe que ninguém vê", "é o que todo mundo sente."],
     note: "Da fundação ao acabamento, cada escolha é feita para durar e para ser sentida no dia a dia.",
-    image: img("diamond/living", "Living com acabamento em madeira, cozinha integrada e varanda", { render: true }),
+    images: [
+      img("obras/drone-torres", "Torres entregues pela Coli vistas de drone, com a cidade ao fundo"),
+      img("obras/drone-ubatuba-1", "Obra da Coli em Ubatuba vista de drone, com a praia e a serra ao fundo"),
+      img("obras/drone-torres-3", "Fachada de uma torre entregue pela Coli, com varandas envidraçadas"),
+      img("ambar/obra-atual", "Obra do Âmbar em fase final, em Ubatuba, vista da rua"),
+      img("diamond/obra-atual", "Obra do Diamond em fase final, em Ubatuba, com o elevador de obra na fachada"),
+    ],
     pillars: [
       { icon: "edificio" as IconName, title: "Obra que fica de pé", text: "Estrutura e execução feitas para atravessar décadas. Os prédios da Coli seguem firmes nas cidades onde estão." },
       { icon: "contrato" as IconName, title: "Transparência em cada etapa", text: "Quem compra acompanha a obra de perto, com informação clara do começo ao fim." },
@@ -46,32 +54,11 @@ export const home = {
     ],
     link: { label: "Como construímos", href: "/a-coli#como-construimos" },
   },
-  regioes: {
-    label: "Onde construímos",
-    lines: ["Entre a serra", "e o mar."],
-    note: "Duas regiões que a Coli conhece há décadas, bairro por bairro.",
-    items: [
-      {
-        name: "Litoral Norte",
-        cities: "Ubatuba",
-        text: "Onde a Coli começou, em 1989. São mais de vinte residenciais entregues, da Praia Grande às Toninhas.",
-        image: img("ambar/piscina", "Piscina na cobertura de um residencial Coli em Ubatuba, com a serra ao fundo", { render: true }),
-        link: { label: "Empreendimentos em Ubatuba", href: "/empreendimentos" },
-      },
-      {
-        name: "Vale do Paraíba",
-        cities: "Taubaté, Lorena, Cruzeiro, Caçapava e Guaratinguetá",
-        text: "Cinco cidades e algumas das maiores obras da Coli, como as seis torres do Renaissance.",
-        image: img("obras/renaissance", "Piscina e torres do condomínio Renaissance, em Taubaté"),
-        link: { label: "Obras no Vale", href: "/obras-entregues" },
-      },
-    ],
-  },
   obras: {
     label: "Obras entregues",
     lines: ["A melhor prova", "é o prédio pronto."],
-    note: "Uma seleção das mais de 30 entregas.",
-    action: { label: "Ver o acervo completo", href: "/obras-entregues" },
+    note: "Da mais recente à primeira, em 1989. Clique em uma obra para ver o resumo.",
+    action: { label: "Ver todas as obras entregues", href: "/obras-entregues" },
   },
   investir: {
     label: "Investir",

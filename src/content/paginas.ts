@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/ui/icon-data";
+import { img } from "@/lib/media";
 
 /**
  * Paginas enxutas (Investir, Corretores, Cliente Coli, Terrenos). Todas usam o mesmo
@@ -85,27 +86,66 @@ export const terrenos: Pagina = {
 };
 
 export const investir = {
-  seo: { title: "Investir em imóveis em Ubatuba e Taubaté", description: "Imóveis em Ubatuba e Taubaté construídos por quem entrega há mais de 40 anos. Converse com um consultor sobre o perfil que faz sentido para você." },
-  intro: { label: "Investir", lines: ["Patrimônio com", "endereço e histórico."], lead: "Imóvel é decisão para muitos anos. Vale escolher quem já provou que entrega." },
+  seo: { title: "Investir em imóveis em Ubatuba e Taubaté", description: "Imóvel como patrimônio seguro: por que investir em Ubatuba e Taubaté com uma construtora que entrega há mais de 40 anos. Converse com um consultor." },
+  intro: { label: "Investir", lines: ["Patrimônio com", "endereço e histórico."], lead: "Imóvel é decisão para muitos anos. Vale escolher bem o endereço e quem constrói." },
   cidades: [
     {
       name: "Ubatuba",
       region: "Litoral Norte",
-      points: ["Mais de cem praias e a Serra do Mar preservada, com pouca área disponível para novas construções.", "Acesso pela Rio-Santos, pela Oswaldo Cruz e pela Tamoios.", "Procura de temporada o ano todo, com pico no verão e nos feriados.", "A Coli constrói nas Toninhas e na Praia Grande desde 1989."],
+      image: img("cidades/ubatuba", "Praia Grande, em Ubatuba, com mar verde, guarda-sóis na areia e morros ao fundo"),
+      credito: { texto: "Foto: DeyvesMartins, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Praia_Grande_Ubatuba_04.jpg" },
+      stats: [
+        { value: "4 milhões", label: "de turistas previstos para o verão 2025/2026" },
+        { value: "41 vezes", label: "a população da cidade, estimada em 97.541 moradores em 2026" },
+      ],
+      fonte: "Secretaria Municipal de Turismo de Ubatuba (projeção) e IBGE, estimativa da população 2026.",
+      points: ["Mais de cem praias e a Serra do Mar preservada, com pouca área disponível para novas construções.", "Acesso pela Rio-Santos, pela Oswaldo Cruz e pela Tamoios.", "Procura de temporada o ano todo, com pico no verão e nos feriados.", "Toninhas, Enseada e Praia Grande ficam a poucos minutos uma da outra.", "Conhecida como a capital do surfe em São Paulo, com movimento também fora do verão.", "Comércio, restaurantes e serviços abertos o ano inteiro.", "Serve para as férias da família e para alugar por temporada no resto do ano.", "A Coli constrói nas Toninhas e na Praia Grande desde 1989."],
     },
     {
       name: "Taubaté",
       region: "Vale do Paraíba",
+      image: img("cidades/taubate", "Torre do relógio da CTI iluminada ao pôr do sol, em Taubaté"),
+      credito: { texto: "Foto: Raffael222, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:CTI_TAUBAT%C3%89.jpg" },
+      stats: [
+        { value: "323.380", label: "moradores, na estimativa do IBGE para 2026" },
+        { value: "+32%", label: "de crescimento da população desde 2000" },
+      ],
+      chart: {
+        title: "População de Taubaté",
+        groups: [
+          { label: "2000", values: [244165] },
+          { label: "2010", values: [278686] },
+          { label: "2022", values: [310739] },
+          { label: "2026*", values: [323380] },
+        ],
+        max: 335000,
+      },
+      fonte: "IBGE, Censos 2000, 2010 e 2022. *Estimativa da população para 1º de julho de 2026.",
       points: ["Cidade polo do Vale, com indústria, comércio e universidades.", "Às margens da Via Dutra, entre São Paulo e Rio de Janeiro.", "Procura constante por moradia e por locação residencial.", "A Coli entregou na cidade o Des Arts, o Tarsila do Amaral e as seis torres do Renaissance."],
     },
   ],
+  /** Argumento central da pagina: imovel como patrimonio seguro. Sem promessa de rentabilidade e sem numero de mercado. */
+  beneficios: {
+    label: "Por que imóvel",
+    lines: ["Um patrimônio", "que fica de pé."],
+    text: [
+      "Aplicações mudam de valor todo dia. Um imóvel bem construído, em bom endereço, atravessa os anos: continua lá, sendo usado, alugado ou guardado para a família.",
+      "É por isso que tanta gente escolhe o imóvel para proteger o que conquistou. Ele não depende do noticiário para existir.",
+    ],
+    image: img("obras/renaissance", "Piscina e torres do condomínio Renaissance, entregue pela Coli em Taubaté"),
+    items: [
+      { icon: "seguranca" as IconName, title: "Segurança", text: "Um bem real, registrado no seu nome. Você vê, visita e tem a chave." },
+      { icon: "crescimento" as IconName, title: "Proteção", text: "Imóvel em bom endereço tende a preservar o valor do que foi investido ao longo dos anos." },
+      { icon: "contrato" as IconName, title: "Renda", text: "Pode ser alugado, por temporada no litoral ou para moradia no Vale, e continua sendo seu." },
+      { icon: "casa" as IconName, title: "Legado", text: "Um patrimônio que a família usa hoje e que passa de pais para filhos." },
+    ],
+  },
   modelos: [
     { icon: "casa" as IconName, title: "Morar", text: "O imóvel como endereço da família, no litoral ou no Vale." },
     { icon: "chave" as IconName, title: "Segunda residência", text: "Um apartamento na praia para usar nos fins de semana e nas férias." },
     { icon: "contrato" as IconName, title: "Locação", text: "Aluguel residencial em Taubaté ou por temporada em Ubatuba, conforme as regras de cada condomínio." },
     { icon: "crescimento" as IconName, title: "Patrimônio", text: "Um bem real, em endereço consolidado, para manter e passar adiante." },
   ],
-  aviso: "A Coli não promete rentabilidade. Um consultor apresenta os dados de cada empreendimento para você decidir com calma.",
   contact: { lines: ["Converse com", "um consultor."], text: "Conte seu objetivo. O consultor indica o empreendimento e a planta que fazem sentido para o seu perfil.", interesse: "Investir com a Coli", submitLabel: "Fale com um consultor", withMessage: true },
 };
 

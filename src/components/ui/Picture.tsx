@@ -41,7 +41,7 @@ export function Picture({
 /** Legenda obrigatoria das perspectivas 3D. */
 export function RenderTag({ className = "" }: { className?: string }) {
   return (
-    <span className={`pointer-events-none absolute bottom-3 right-3 z-10 rounded-full bg-grafite/75 px-2.5 py-1 text-[0.6875rem] font-medium tracking-wide text-branco backdrop-blur-sm ${className}`}>
+    <span className={`pointer-events-none absolute bottom-3 right-3 z-10 text-[0.6875rem] font-medium tracking-wide text-branco/90 [text-shadow:0_1px_4px_rgb(0_0_0/0.75)] ${className}`}>
       Perspectiva artística
     </span>
   );

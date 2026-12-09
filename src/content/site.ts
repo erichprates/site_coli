@@ -15,8 +15,9 @@ export const site = {
   whatsapp: {
     number: "5512981451094",
     display: "(12) 98145-1094",
-    confirm: "[A CONFIRMAR: número de WhatsApp]",
   },
+  /** Atendimento em horario comercial; o telefone e o mesmo numero do WhatsApp. */
+  horario: "Segunda a sexta, das 9h às 18h",
   creci: "CRECI 20.651",
   /** Enderecos mostrados na pagina de contato. */
   offices: [
@@ -58,10 +59,12 @@ export const site = {
 export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
-  { label: "Empreendimentos", href: "/empreendimentos" },
+  { label: "Home", href: "/" },
+  { label: "À venda", href: "/empreendimentos" },
   { label: "Obras entregues", href: "/obras-entregues" },
   { label: "A Coli", href: "/a-coli" },
   { label: "Investir", href: "/investir" },
+  { label: "Blog", href: "/blog" },
   { label: "Contato", href: "/contato" },
 ];
 
@@ -85,4 +88,5 @@ export const whatsappMessages: Record<string, string> = {
   "/cliente": "Olá! Sou cliente Coli e preciso de atendimento.",
   "/terrenos": "Olá! Tenho um terreno e quero apresentar para a Coli.",
   "/contato": "Olá! Vim pelo site da Coli e quero falar com a equipe.",
+  "/blog": "Olá! Li o blog da Coli e quero falar com um consultor.",
 };
