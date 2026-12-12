@@ -18,6 +18,9 @@ export function ObraModal({ obra, onClose }: { obra: Obra; onClose: () => void }
   const f = fichas[obra.slug] ?? {};
   const photo = obra.image;
   const year = String(obra.yearLabel ?? obra.year);
+  // Foto em pe (torres): no celular o quadro fica mais alto e a foto prende no topo, para o
+  // predio aparecer inteiro em vez de so os andares do meio.
+  const emPe = photo ? photo.height > photo.width : false;
 
   useEffect(() => {
     const d = ref.current;
@@ -55,8 +58,8 @@ export function ObraModal({ obra, onClose }: { obra: Obra; onClose: () => void }
     >
       <div className="relative m-auto grid w-full max-w-[60rem] animate-[rise_0.6s_var(--ease-out-expo)_both] overflow-hidden rounded-card bg-branco text-grafite md:grid-cols-[1fr_1.1fr]">
         {/* Uma foto so por obra: a capa. */}
-        <div className="relative aspect-[4/3] min-w-0 bg-pedra-escura md:aspect-auto md:min-h-[30rem]">
-          {photo ? <Picture image={photo} fill eager sizes="(min-width: 768px) 30rem, 92vw" imgClassName="animate-[fade_0.5s_ease-out_both]" /> : <span aria-hidden className="absolute inset-0 grid place-items-center text-mute">Coli</span>}
+        <div className={`relative min-w-0 bg-pedra-escura md:aspect-auto md:min-h-[30rem] ${emPe ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
+          {photo ? <Picture image={photo} fill eager sizes="(min-width: 768px) 30rem, 92vw" imgClassName={`animate-[fade_0.5s_ease-out_both] ${emPe ? "max-md:object-top" : ""}`} /> : <span aria-hidden className="absolute inset-0 grid place-items-center text-mute">Coli</span>}
           {photo?.render && <RenderTag />}
         </div>
 
