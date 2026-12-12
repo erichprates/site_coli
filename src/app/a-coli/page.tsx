@@ -73,7 +73,7 @@ export default function AColi() {
         </div>
       </section>
 
-      {/* Trajetoria: so a chamada. As obras, ano a ano, estao na pagina Obras entregues. */}
+      {/* Trajetoria: a chamada e os marcos. As obras, uma a uma, estao na pagina Obras entregues. */}
       <ExpandSection className="bg-azul text-branco">
         <section className="container-page relative py-[clamp(4.5rem,9vw,8rem)]">
           <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-20">
@@ -92,6 +92,16 @@ export default function AColi() {
               </div>
             </FadeUp>
           </div>
+
+          <ol className="mt-14 border-b border-branco/20 md:mt-20">
+            {coli.trajetoria.map((t, i) => (
+              <FadeUp as="li" key={t.year} delay={(i % 4) * 0.05} blur={false} className="grid gap-x-10 gap-y-1 border-t border-branco/20 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)] md:items-baseline md:py-7">
+                <p className="display whitespace-nowrap text-[clamp(1.75rem,3vw,2.75rem)] font-light leading-[1.05]">{t.year}</p>
+                <h3 className="display mt-2 text-[clamp(1.15rem,1.5vw,1.5rem)] md:mt-0">{t.title}</h3>
+                <p className="text-body text-branco/85">{t.text}</p>
+              </FadeUp>
+            ))}
+          </ol>
         </section>
       </ExpandSection>
 
