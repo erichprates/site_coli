@@ -2,6 +2,7 @@ import { img, type MediaImage } from "@/lib/media";
 
 /**
  * Obras entregues. Fonte: portfolio de 2023 (so nomes, cidades, anos, numeros e fotos).
+ * De 2008 em diante o ano e o do habite-se, conforme a relacao da Coli (dez/2026).
  * `vitrine: true` leva a obra para a selecao com foto grande. A foto e opcional.
  */
 export type Regiao = "Litoral Norte" | "Vale do Paraíba" | "Sul de Minas";
@@ -28,8 +29,9 @@ const foto = (slug: string, name: string, city: string, render = false) =>
   img(`obras/${slug}`, `${render ? "Perspectiva da fachada" : "Fachada"} do residencial ${name}, em ${city}`, { render });
 
 export const obras: Obra[] = [
+  { slug: "rembrandt", name: "Rembrandt", city: "Taubaté", region: "Vale do Paraíba", year: 2025, units: 92, area: 10070.66, vitrine: true, image: img("rembrandt/fachada-ceu", "Perspectiva da fachada do residencial Rembrandt, em Taubaté", { render: true }), note: "92 apartamentos em torre de 15 pavimentos, em Taubaté." },
   { slug: "renaissance", name: "Renaissance", city: "Taubaté", region: "Vale do Paraíba", year: 2022, yearLabel: "2014 a 2022", units: 480, area: 94692.96, vitrine: true, image: img("obras/renaissance", "Piscina e torres do condomínio Renaissance, em Taubaté"), note: "Seis torres e 480 apartamentos. A maior obra da Coli." },
-  { slug: "agata", name: "Ágata", city: "Ubatuba", region: "Litoral Norte", year: 2021, units: 68, area: 6211.61, vitrine: true, image: foto("agata", "Ágata", "Ubatuba", true), note: "68 apartamentos nas Toninhas, a poucos metros da praia." },
+  { slug: "agata", name: "Ágata", city: "Ubatuba", region: "Litoral Norte", year: 2022, units: 68, area: 6211.61, vitrine: true, image: foto("agata", "Ágata", "Ubatuba", true), note: "68 apartamentos nas Toninhas, a poucos metros da praia." },
   { slug: "van-gogh", name: "Van Gogh", city: "Lorena", region: "Vale do Paraíba", year: 2021, units: 60, area: 5386.67, vitrine: true, image: foto("van-gogh", "Van Gogh", "Lorena", true), note: "Torre de 60 apartamentos em Lorena." },
   { slug: "rubi", name: "Rubi", city: "Ubatuba", region: "Litoral Norte", year: 2018, units: 45, area: 3780.53, vitrine: true, image: foto("rubi", "Rubi", "Ubatuba", true), note: "45 apartamentos na Praia das Toninhas." },
   { slug: "safira", name: "Safira", city: "Ubatuba", region: "Litoral Norte", year: 2017, units: 54, area: 4423.11, image: foto("safira", "Safira", "Ubatuba", true) },
@@ -38,14 +40,14 @@ export const obras: Obra[] = [
   { slug: "pablo-picasso", name: "Pablo Picasso", city: "Guaratinguetá", region: "Vale do Paraíba", year: 2015, units: 40, area: 14794.22, vitrine: true, image: foto("pablo-picasso", "Pablo Picasso", "Guaratinguetá", true), note: "40 apartamentos de 220 m² em Guaratinguetá." },
   { slug: "di-cavalcanti", name: "Di Cavalcanti", city: "Caçapava", region: "Vale do Paraíba", year: 2014, units: 60, area: 16118.38, image: foto("di-cavalcanti", "Di Cavalcanti", "Caçapava", true) },
   { slug: "jequitiba-ebano-marfim", name: "Mata Atlântica Jequitibá, Ébano e Marfim", city: "Ubatuba", region: "Litoral Norte", year: 2014, units: 90, area: 12105.63, image: foto("jequitiba-ebano-marfim", "Mata Atlântica Jequitibá, Ébano e Marfim", "Ubatuba", true) },
-  { slug: "barao-da-mantiqueira", name: "Barão da Mantiqueira", city: "Cruzeiro", region: "Vale do Paraíba", year: 2013, yearLabel: "2013 e 2014", units: 42, area: 10981.9, image: foto("barao-da-mantiqueira", "Barão da Mantiqueira", "Cruzeiro", true) },
-  { slug: "des-arts", name: "Des Arts", city: "Taubaté", region: "Vale do Paraíba", year: 2012, units: 120, area: 39228.57, vitrine: true, image: foto("des-arts", "Des Arts", "Taubaté"), note: "Três torres e 120 apartamentos em Taubaté." },
+  { slug: "barao-da-mantiqueira", name: "Barão da Mantiqueira", city: "Cruzeiro", region: "Vale do Paraíba", year: 2014, units: 42, area: 10981.9, image: foto("barao-da-mantiqueira", "Barão da Mantiqueira", "Cruzeiro", true) },
+  { slug: "des-arts", name: "Des Arts", city: "Taubaté", region: "Vale do Paraíba", year: 2012, yearLabel: "2011 e 2012", units: 120, area: 39228.57, vitrine: true, image: foto("des-arts", "Des Arts", "Taubaté"), note: "Três torres e 120 apartamentos em Taubaté." },
   { slug: "cedro-cerejeira", name: "Mata Atlântica Cedro e Cerejeira", city: "Ubatuba", region: "Litoral Norte", year: 2012, units: 54, area: 7386.93, image: foto("cedro-cerejeira", "Mata Atlântica Cedro e Cerejeira", "Ubatuba", true) },
   { slug: "palmeiras-imperiais", name: "Palmeiras Imperiais", city: "Lorena", region: "Vale do Paraíba", year: 2011, units: 24, area: 10282.46, image: foto("palmeiras-imperiais", "Palmeiras Imperiais", "Lorena") },
   { slug: "jeriva-jacaranda", name: "Jerivá e Jacarandá", city: "Ubatuba", region: "Litoral Norte", year: 2011, units: 72, area: 9797.97, image: foto("jeriva-jacaranda", "Jerivá e Jacarandá", "Ubatuba") },
   { slug: "pau-brasil-jatoba", name: "Mata Atlântica Pau-Brasil e Jatobá", city: "Ubatuba", region: "Litoral Norte", year: 2010, units: 54, area: 8744.29, image: foto("pau-brasil-jatoba", "Mata Atlântica Pau-Brasil e Jatobá", "Ubatuba") },
-  { slug: "manaca", name: "Mata Atlântica Manacá", city: "Ubatuba", region: "Litoral Norte", year: 2008, units: 18, area: 3361.8, image: foto("manaca", "Mata Atlântica Manacá", "Ubatuba") },
-  { slug: "costa-esmeralda", name: "Costa Esmeralda", city: "Ubatuba", region: "Litoral Norte", year: 2007, units: 63, vitrine: true, image: foto("costa-esmeralda", "Costa Esmeralda", "Ubatuba"), note: "63 apartamentos na Praia Grande, ao pé da serra." },
+  { slug: "manaca", name: "Mata Atlântica Manacá", city: "Ubatuba", region: "Litoral Norte", year: 2009, units: 18, area: 3361.8, image: foto("manaca", "Mata Atlântica Manacá", "Ubatuba") },
+  { slug: "costa-esmeralda", name: "Costa Esmeralda", city: "Ubatuba", region: "Litoral Norte", year: 2008, units: 63, vitrine: true, image: foto("costa-esmeralda", "Costa Esmeralda", "Ubatuba"), note: "63 apartamentos na Praia Grande, ao pé da serra." },
   { slug: "indianopolis", name: "Indianópolis", city: "Ubatuba", region: "Litoral Norte", year: 2006, units: 32, image: foto("indianopolis", "Indianópolis", "Ubatuba") },
   { slug: "parati", name: "Parati", city: "Itajubá", region: "Sul de Minas", year: 2006, units: 32, area: 4175.2, image: foto("parati", "Parati", "Itajubá") },
   { slug: "angra", name: "Angra", city: "Itajubá", region: "Sul de Minas", year: 2005, units: 7, area: 1298.23, image: foto("angra", "Angra", "Itajubá") },

@@ -99,7 +99,7 @@ const todos: Post[] = [
       "Entre 2014 e 2022, a Coli entregou em Taubaté as seis torres do Renaissance, com 480 apartamentos. É a maior obra da empresa até aqui.",
       { imagem: img("obras/drone-torres", "Torres entregues pela Coli vistas de drone, com a cidade ao fundo") },
       { h2: "As entregas mais recentes no litoral" },
-      "Safira, Rubi e Ágata foram entregues em Ubatuba entre 2017 e 2021. No mesmo período, o Van Gogh ficou pronto em Lorena.",
+      "Safira, Rubi e Ágata foram entregues em Ubatuba entre 2017 e 2022. No mesmo período, o Van Gogh ficou pronto em Lorena. Em 2025, foi a vez do Rembrandt, em Taubaté.",
       { h2: "Em números" },
       { lista: ["Mais de 30 empreendimentos entregues.", "Mais de 1.900 unidades.", "Sete cidades, em São Paulo e em Minas Gerais."] },
       { destaque: "Uma marca forte não se inventa. Ela se constrói, obra a obra, pessoa a pessoa." },

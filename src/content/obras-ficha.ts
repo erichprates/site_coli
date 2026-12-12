@@ -25,6 +25,7 @@ export type Ficha = {
 const R = { render: true };
 
 export const fichas: Record<string, Ficha> = {
+  rembrandt: { address: "Rua Professor Joffre Alves Furquim, 161, Bosque Flamboyant, Barranco, Taubaté, SP", district: "Bosque Flamboyant", land: "1.780,00 m²", towers: "1", floors: "15 pavimentos tipo e cobertura", perFloor: "6", parkingPerUnit: "1 ou 2", types: "70,77 m², 74,56 m² e 81,84 m², com cobertura de 118,98 m²", approval: "Projeto aprovado nº 7296/2017. Matrícula de incorporação nº 143.892", architect: "André Peres" },
   agata: {
     address: "Rua Francisco Labate, s/n, Toninhas, Ubatuba, SP", district: "Toninhas", land: "2.292,88 m²", towers: "1", floors: "4 pavimentos tipo e cobertura", perFloor: "15 no pavimento tipo e 8 na cobertura", parking: "115", parkingPerUnit: "1 ou 2", types: "62,66 m², 63,22 m², 64,07 m² e 66,08 m²", launch: "2018", architect: "André Peres",
     gallery: [

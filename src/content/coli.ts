@@ -27,11 +27,12 @@ export const coli = {
   trajetoria: [
     { year: "1984", title: "O começo", text: "A Coli começa a construir." },
     { year: "1989", title: "Primeira entrega", text: "Residencial Regina, em Ubatuba." },
-    { year: "1994 a 2007", title: "Ubatuba, prédio a prédio", text: "Doze residenciais entregues na cidade." },
+    { year: "1994 a 2008", title: "Ubatuba, prédio a prédio", text: "Doze residenciais entregues na cidade." },
     { year: "2005 e 2006", title: "Sul de Minas", text: "Angra e Parati, em Itajubá." },
     { year: "2011 a 2016", title: "Vale do Paraíba", text: "Lorena, Taubaté, Cruzeiro, Caçapava e Guaratinguetá." },
     { year: "2014 a 2022", title: "Renaissance", text: "Seis torres e 480 apartamentos em Taubaté." },
-    { year: "2017 a 2021", title: "De volta ao litoral", text: "Safira, Rubi e Ágata em Ubatuba. Van Gogh em Lorena." },
+    { year: "2017 a 2022", title: "De volta ao litoral", text: "Safira, Rubi e Ágata em Ubatuba. Van Gogh em Lorena." },
+    { year: "2025", title: "Rembrandt", text: "Torre de 92 apartamentos entregue em Taubaté." },
     { year: "2026", title: "Nova marca", text: "O mesmo alicerce, uma nova assinatura." },
   ],
   construimos: {
