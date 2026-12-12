@@ -190,6 +190,16 @@
     display: none;
   }
 
+  /* Laterais esmaecidas de uma faixa. So com mouse: em tela de toque a mascara obriga a
+     redesenhar a faixa a cada quadro da rolagem. */
+  @media (hover: hover) and (pointer: fine) {
+    .fade-x {
+      --fade-x: linear-gradient(to right, transparent, #000 calc(var(--spacing-gutter) + 2.5rem), #000 calc(100% - var(--spacing-gutter) - 2.5rem), transparent);
+      -webkit-mask-image: var(--fade-x);
+      mask-image: var(--fade-x);
+    }
+  }
+
   .field {
     width: 100%;
     border-bottom: 1px solid var(--color-line);

@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FadeUp } from "@/components/motion/FadeUp";
 import { ObraModal } from "@/components/sections/ObraModal";
 import { Arrow } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
 import type { Obra } from "@/content/obras";
+import { useDrift } from "@/lib/useDrift";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 /**
  * Faixa de obras entregues. Anda sozinha, devagar, e para quando o mouse esta em cima, quando
@@ -13,81 +15,46 @@ import type { Obra } from "@/content/obras";
  * lado. Clicar em uma obra abre o resumo dela em uma janela.
  */
 export function ObrasCarousel({ items }: { items: Obra[] }) {
+  const scroller = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const anim = useRef(0);
-  const hold = useRef({ hover: false, until: 0, modal: false });
+  const reduced = useReducedMotion();
   const [edge, setEdge] = useState({ start: true, end: false });
   const [open, setOpen] = useState<Obra | null>(null);
+  const [hover, setHover] = useState(false);
+
+  const onMove = useCallback((pos: number, max: number) => {
+    const start = pos <= 2;
+    const end = pos >= max - 2;
+    setEdge((e) => (e.start === start && e.end === end ? e : { start, end }));
+  }, []);
+  // 32 px por segundo: devagar o bastante para ler o nome de cada obra.
+  const { setHold, takeOver } = useDrift(scroller, track, { speed: 32, mode: "bounce", enabled: !reduced, onMove });
 
   useEffect(() => {
-    hold.current.modal = open !== null;
-  }, [open]);
+    setHold(hover || open !== null);
+  }, [setHold, hover, open]);
 
   useEffect(() => {
-    const el = track.current;
+    const el = scroller.current;
     if (!el) return;
-    const sync = () => {
-      const max = el.scrollWidth - el.clientWidth;
-      const start = el.scrollLeft <= 2;
-      const end = el.scrollLeft >= max - 2;
-      setEdge((e) => (e.start === start && e.end === end ? e : { start, end }));
-    };
-    sync();
-    el.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-
-    // Movimento automatico: vai ate o fim e volta.
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let visible = false;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.2 });
-    io.observe(el);
-    let raf = 0;
-    let last = performance.now();
-    let pos = el.scrollLeft;
-    let dir = 1;
-    const tick = (now: number) => {
-      const dt = Math.min(now - last, 50);
-      last = now;
-      const h = hold.current;
-      if (!still && visible && !h.hover && !h.modal && now > h.until) {
-        const max = el.scrollWidth - el.clientWidth;
-        if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft;
-        pos += dir * 0.032 * dt;
-        if (pos >= max) {
-          pos = max;
-          dir = -1;
-        } else if (pos <= 0) {
-          pos = 0;
-          dir = 1;
-        }
-        el.scrollLeft = pos;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    const pause = () => (hold.current.until = performance.now() + 3500);
-    el.addEventListener("touchstart", pause, { passive: true });
-    el.addEventListener("touchmove", pause, { passive: true });
-    el.addEventListener("wheel", pause, { passive: true });
+    // Um toque durante a animacao das setas passa o controle para o dedo na hora.
+    const stop = () => cancelAnimationFrame(anim.current);
+    el.addEventListener("touchstart", stop, { passive: true });
     return () => {
-      el.removeEventListener("scroll", sync);
-      window.removeEventListener("resize", sync);
-      el.removeEventListener("touchstart", pause);
-      el.removeEventListener("touchmove", pause);
-      el.removeEventListener("wheel", pause);
-      io.disconnect();
-      cancelAnimationFrame(raf);
-      cancelAnimationFrame(anim.current);
+      el.removeEventListener("touchstart", stop);
+      stop();
     };
   }, []);
 
   const move = (dir: 1 | -1) => {
-    const el = track.current;
+    const el = scroller.current;
     if (!el) return;
     const card = el.querySelector("li");
     const step = (card?.clientWidth ?? 220) + 16;
     // Avanca quantos cards inteiros cabem na tela, menos um, para manter uma referencia do grupo anterior.
     const group = Math.max(1, Math.floor(el.clientWidth / step) - 1) * step;
+    takeOver(0);
     const max = el.scrollWidth - el.clientWidth;
     const from = el.scrollLeft;
     const to = Math.max(0, Math.min(max, Math.round((from + dir * group) / step) * step));
@@ -99,7 +66,7 @@ export function ObrasCarousel({ items }: { items: Obra[] }) {
     cancelAnimationFrame(anim.current);
     const t0 = performance.now();
     const dur = 950;
-    hold.current.until = t0 + dur + 3500;
+    takeOver(dur + 3500);
     const ease = (t: number) => (t < 0.5 ? 16 * t ** 5 : 1 - (-2 * t + 2) ** 5 / 2);
     const frame = (now: number) => {
       const t = Math.min((now - t0) / dur, 1);
@@ -111,25 +78,26 @@ export function ObrasCarousel({ items }: { items: Obra[] }) {
 
   const btn =
     "absolute top-[calc(50%-1.75rem)] z-10 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-azul text-branco shadow-[0_8px_24px_-8px_rgb(20_28_74/0.7)] transition-[background-color,opacity,transform] duration-300 hover:bg-noite active:scale-95 disabled:pointer-events-none disabled:opacity-0 md:size-12";
-  const fade = "linear-gradient(to right, transparent, #000 calc(var(--spacing-gutter) + 2.5rem), #000 calc(100% - var(--spacing-gutter) - 2.5rem), transparent)";
 
   return (
-    <FadeUp>
+    <FadeUp blur={false}>
       <div
         className="relative"
         onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") hold.current.hover = true;
+          if (e.pointerType === "mouse") setHover(true);
         }}
-        onPointerLeave={() => (hold.current.hover = false)}
+        onPointerLeave={() => setHover(false)}
       >
-        <ul
-          ref={track}
+        {/* As laterais so esmaecem com mouse (classe fade-x): no celular a mascara pesa a cada quadro. */}
+        <div
+          ref={scroller}
+          role="region"
           data-lenis-prevent-touch
           tabIndex={0}
           aria-label="Obras entregues"
-          style={{ maskImage: fade, WebkitMaskImage: fade }}
-          className="no-scrollbar overflow-y-hidden overscroll-x-contain [touch-action:pan-x_pan-y] -mx-[var(--spacing-gutter)] flex gap-4 overflow-x-auto px-[var(--spacing-gutter)] pb-2"
+          className="no-scrollbar fade-x -mx-[var(--spacing-gutter)] overflow-x-auto overflow-y-hidden overscroll-x-contain [touch-action:pan-x_pan-y]"
         >
+        <ul ref={track} className="flex w-max gap-4 px-[var(--spacing-gutter)] pb-2 will-change-transform">
           {items.map((o) => (
             <li key={o.slug} className="w-[46vw] shrink-0 sm:w-[26vw] lg:w-[16vw] xl:w-[13.5vw]">
               <button type="button" aria-haspopup="dialog" onClick={() => setOpen(o)} className="group block w-full cursor-pointer text-left">
@@ -150,6 +118,7 @@ export function ObrasCarousel({ items }: { items: Obra[] }) {
             </li>
           ))}
         </ul>
+        </div>
         <button type="button" onClick={() => move(-1)} disabled={edge.start} aria-label="Obras anteriores" className={`${btn} left-0 lg:-left-6`}>
           <Arrow className="rotate-180" />
         </button>
