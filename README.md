@@ -1,6 +1,15 @@
 # Site Coli
 
-**Link de teste:** https://site-coli.vercel.app (atualizado em 07/12/2026 às 19:37; cada push em `main` publica de novo)
+**No ar:** https://www.coliimoveis.com.br
+
+## Publicação
+
+- **Código:** GitHub, `erichprates/site_coli`. Cada push em `main` publica o site; as outras branches geram só uma prévia.
+- **Hospedagem:** Vercel, na conta da Coli (cliente). O projeto saiu da conta pessoal do Erich em 14/12/2026. Variáveis de ambiente, domínios e logs ficam no painel dessa conta.
+- **Domínio e DNS:** `coliimoveis.com.br`, com a zona de DNS na KingHost. O endereço sem `www` redireciona para `www.coliimoveis.com.br`. Qualquer registro novo (verificação do Search Console, e-mail, subdomínio) é criado no painel da KingHost, não na Vercel.
+- **Endereço antigo:** `site-coli.vercel.app` era o link de teste. Não divulgar nem usar em material novo.
+- **Pasta `.vercel/` local:** foi criada quando o projeto estava na conta pessoal. Antes de usar a CLI da Vercel nesta pasta (`vercel`, `vercel env pull`), vincule de novo com `vercel link` na conta da Coli. Para publicar não precisa da CLI: basta o push em `main`.
+- **URL do site no código:** `NEXT_PUBLIC_SITE_URL` (canônicos, sitemap e dados estruturados). Sem a variável, vale o padrão em `src/content/site.ts`.
 
 Site institucional da Coli. Next.js (App Router), TypeScript, Tailwind CSS 4, Framer Motion e Lenis.
 

@@ -11,7 +11,7 @@ export const site = {
   description:
     "Construtora com mais de 40 anos, mais de 30 empreendimentos entregues e mais de 1.900 unidades no Vale do Paraíba e no Litoral Norte de São Paulo.",
   /** Endereco publico do site. Trocar pelo dominio definitivo quando ele for ligado. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://site-coli.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.coliimoveis.com.br",
   whatsapp: {
     number: "5512981451094",
     display: "(12) 98145-1094",
